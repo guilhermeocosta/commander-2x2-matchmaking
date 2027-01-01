@@ -210,7 +210,7 @@ describe("applyEventToLeaderboard with seasons", () => {
   it("writes into the season covering the date and leaves the others alone", () => {
     const before = seasons();
     const { leaderboard, season } = apply(before, [line("arthur", "A", 2, 0, 1)], "2027-01-16");
-    expect(season).toEqual({ name: "Temporada 2027-1", isCurrent: true });
+    expect(season).toEqual({ name: "Temporada 2027-1", aheadOfSite: false });
     expect(leaderboard.updatedAt).toBe("2027-01-16");
     expect(leaderboard.currentSeason).toBe("2027-1");
     expect(leaderboard.seasons[0]).toMatchObject({ goalPoints: 35, potPerEntry: 5 });
@@ -261,9 +261,14 @@ describe("applyEventToLeaderboard with seasons", () => {
     expect(newPlayers).toEqual([{ id: "ana-lima-2", name: "Ana Lima", reason: "unmatched" }]);
   });
 
-  it("says when the event's season isn't the one the site shows", () => {
+  it("says when the site still shows a season before the event's", () => {
     const { season } = apply(seasons(), [], "2027-07-10");
-    expect(season).toEqual({ name: "Temporada 2027-2", isCurrent: false });
+    expect(season).toEqual({ name: "Temporada 2027-2", aheadOfSite: true });
+  });
+
+  it("doesn't ask to move the site back for an event of a past season", () => {
+    const { season } = apply(seasons(), [], "2026-12-05");
+    expect(season).toEqual({ name: "Temporada 2026", aheadOfSite: false });
   });
 
   it("includes the first and last day of a season", () => {

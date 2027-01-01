@@ -166,8 +166,11 @@ export interface NewPlayer {
 /** The season the event was written into; only for files with `seasons`. */
 export interface TargetSeason {
   name: string;
-  /** False when the site still shows another season (`currentSeason`). */
-  isCurrent: boolean;
+  /**
+   * True when the site still shows an earlier season (`currentSeason`). False too for a past
+   * event, where the site must keep showing the newer one.
+   */
+  aheadOfSite: boolean;
 }
 
 export interface ExportResult {
@@ -222,11 +225,13 @@ function seasonalTarget(file: unknown, eventDate: string): Target {
   const covering = input.seasons.filter((s) => s.startDate <= eventDate && eventDate <= s.endDate);
   if (covering.length !== 1) throw new NoSeasonError(eventDate);
   const [target] = covering;
+  // The schema guarantees that `currentSeason` is one of the seasons.
+  const current = input.seasons.find((s) => s.id === input.currentSeason)!;
   const oldestFirst = input.seasons.toSorted((a, b) => a.startDate.localeCompare(b.startDate));
   return {
     players: target.players,
     known: byId(oldestFirst.flatMap((s) => s.players)),
-    season: { name: target.name, isCurrent: target.id === input.currentSeason },
+    season: { name: target.name, aheadOfSite: target.startDate > current.startDate },
     write: (players) => ({
       ...input,
       updatedAt: eventDate,

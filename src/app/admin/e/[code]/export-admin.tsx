@@ -56,9 +56,10 @@ function ExportResult({ data }: { data: ExportData }) {
           Temporada: <strong>{data.season.name}</strong>
         </p>
       )}
-      {data.season && !data.season.isCurrent && (
+      {data.season?.aheadOfSite && (
         <div role="alert" className="alert alert-warning alert-soft text-sm">
-          O site ainda mostra outra temporada. Troque o currentSeason no arquivo antes de publicar.
+          O site ainda mostra uma temporada anterior. Troque o currentSeason no arquivo antes de
+          publicar.
         </div>
       )}
 
