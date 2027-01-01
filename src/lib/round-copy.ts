@@ -55,6 +55,16 @@ export function turnOrder<S extends Pick<Seat, "team" | "position">>(seats: read
   return [...seats].sort((a, b) => a.position - b.position || a.team.localeCompare(b.team));
 }
 
+/** The two teams of a table, A first, each in seat order. */
+export function teamsOf<S extends Pick<Seat, "team" | "position">>(
+  seats: readonly S[]
+): { team: Team; seats: S[] }[] {
+  return (["A", "B"] as const).map((team) => ({
+    team,
+    seats: seats.filter((s) => s.team === team).sort((a, b) => a.position - b.position),
+  }));
+}
+
 export function tableTitle(kind: TableKind, number: number): string {
   if (kind === "bye") return "Bye";
   if (kind === "1v1") return `Mesa ${number} · 1v1`;

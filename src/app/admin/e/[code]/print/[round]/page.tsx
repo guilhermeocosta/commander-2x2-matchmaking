@@ -3,11 +3,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { z } from "zod";
 
+import { TeamSeats } from "@/components/team-seats";
 import { getEventByCode, getRoundState, listEventPlayers } from "@/db/queries";
 import { requireAdmin } from "@/lib/auth";
 
 import { formatEventDate } from "../../../../ui";
-import { roundStatusLabels, seatLabel, tableTitle, turnOrder } from "@/lib/round-copy";
+import { roundStatusLabels, seatLabel, tableTitle } from "@/lib/round-copy";
 import { nameLookup } from "../../rounds-section";
 import { PrintButton } from "./print-button";
 
@@ -83,21 +84,16 @@ export default async function PrintRoundPage({
             className="print-avoid-break rounded-box border border-base-300 p-3 print:border-black"
           >
             <h2 className="mb-2 text-xl font-bold">{tableTitle(row.kind, row.number)}</h2>
-            <ul className="flex flex-col gap-1 text-lg">
-              {turnOrder(record.seats).map((s) => (
-                <li key={seatLabel(s)} className="flex gap-3">
-                  {row.kind !== "bye" && (
-                    <span className="w-8 shrink-0 font-mono font-bold">{seatLabel(s)}</span>
-                  )}
-                  <span className="min-w-0 break-words">{name(s.playerId)}</span>
-                </li>
-              ))}
-            </ul>
+            <div className="text-lg">
+              <TeamSeats kind={row.kind} seats={record.seats} tone="print">
+                {(s) => <span className="min-w-0 break-words">{name(s.playerId)}</span>}
+              </TeamSeats>
+            </div>
           </li>
         ))}
       </ol>
       <p className="text-sm text-base-content/70 print:text-black">
-        Ordem dos turnos: A1, B1, A2, B2. Duplas: A1 + A2 contra B1 + B2.
+        Ordem dos turnos: A1 → B1 → A2 → B2.
       </p>
 
       <section className="print-break-before flex flex-col gap-2">

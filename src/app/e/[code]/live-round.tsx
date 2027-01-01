@@ -4,10 +4,11 @@ import { useState } from "react";
 
 import { OfflineBadge, RoundClock } from "@/components/round-clock";
 import { StandingsTable } from "@/components/standings-table";
+import { TeamSeats } from "@/components/team-seats";
 import type { EventStandings } from "@/core/event-standings";
 import { mySeatView, type EventState, type LiveRound } from "@/core/event-state";
 import { timerView } from "@/core/timer";
-import { overtimeMessage, seatLabel, tableTitle, turnOrder } from "@/lib/round-copy";
+import { overtimeMessage, seatLabel, tableTitle } from "@/lib/round-copy";
 import { useEventState, useServerNow } from "@/lib/use-event-state";
 import { useStandings } from "@/lib/use-standings";
 
@@ -189,24 +190,21 @@ function RoundBody({
                 {view.opponents.map((s) => s.name).join(" e ")}
               </strong>
             </p>
-            <ol className="flex flex-col gap-1.5 border-t border-base-300 pt-3">
-              {turnOrder(view.table.seats).map((s) => {
-                const isMe = s.team === view.seat.team && s.position === view.seat.position;
-                return (
-                  <li key={seatLabel(s)} className="flex items-center gap-2">
-                    <span className={`badge badge-sm w-8 font-mono ${teamBadge[s.team]}`}>
-                      {seatLabel(s)}
-                    </span>
+            <div className="border-t border-base-300 pt-3">
+              <TeamSeats kind={view.table.kind} seats={view.table.seats}>
+                {(s) => {
+                  const isMe = s.team === view.seat.team && s.position === view.seat.position;
+                  return (
                     <span className={`min-w-0 flex-1 truncate ${isMe ? "font-bold" : ""}`}>
                       {s.name}
                       {isMe && " (você)"}
                     </span>
-                  </li>
-                );
-              })}
-            </ol>
+                  );
+                }}
+              </TeamSeats>
+            </div>
             {view.table.kind === "2v2" && (
-              <p className="text-xs text-base-content/60">Ordem dos turnos: A1, B1, A2, B2.</p>
+              <p className="text-xs text-base-content/60">Ordem dos turnos: A1 → B1 → A2 → B2.</p>
             )}
           </div>
           <ReportResult

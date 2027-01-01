@@ -1,17 +1,16 @@
 "use client";
 
 import { OfflineBadge, RoundClock } from "@/components/round-clock";
+import { TeamSeats } from "@/components/team-seats";
 import { omwLabel, recordLabel, type EventStandings } from "@/core/event-standings";
 import type { EventState, LiveTable } from "@/core/event-state";
 import { timerView } from "@/core/timer";
-import { overtimeMessage, seatLabel, tableTitle, turnOrder } from "@/lib/round-copy";
+import { overtimeMessage, tableTitle } from "@/lib/round-copy";
 import { useEventState, useServerNow } from "@/lib/use-event-state";
 import { useStandings } from "@/lib/use-standings";
 
 /** Between rounds the display refreshes the standings this often (admin fixes after closing). */
 const STANDINGS_REFRESH_MS = 30_000;
-
-const teamText = { A: "text-primary", B: "text-info" } as const;
 
 /** Columns for `n` tables, so up to 12 fit one 16:9 screen. */
 function columnsFor(n: number): number {
@@ -22,13 +21,15 @@ function columnsFor(n: number): number {
 }
 
 /**
- * Font size for the table cards: as large as fits both the height (about 8.5 lines per card,
- * below a header of ~22vh) and the width (about 14 characters per column).
+ * Font size for the table cards: as large as fits both the height (about 9.5 lines per card) and
+ * the width (about 13em per column, room for a long name) of the area around the grid, which shrinks when the
+ * overtime banner shows. The `cq` units read that area's size.
  */
 function cardFontSize(n: number): string {
   const cols = columnsFor(n);
   const rows = Math.max(1, Math.ceil(n / cols));
-  return `min(${(74 / rows / 8.5).toFixed(2)}vh, ${(100 / cols / 11).toFixed(2)}vw)`;
+  const gaps = `${(rows - 1) * 1.5}vh`;
+  return `min((100cqh - ${gaps}) / ${(rows * 9.5).toFixed(1)}, ${(100 / cols / 13).toFixed(2)}cqw)`;
 }
 
 export function DisplayBoard({
@@ -96,7 +97,14 @@ export function DisplayBoard({
       )}
 
       {live ? (
-        <TablesGrid tables={live.tables} />
+        <>
+          <TablesGrid tables={live.tables} />
+          {kinds.has("2v2") && (
+            <p className="text-center text-[2.5vh] text-base-content/70">
+              Ordem dos turnos: A1 → B1 → A2 → B2
+            </p>
+          )}
+        </>
       ) : standings ? (
         <StandingsBoard standings={standings} finished={event.status === "finished"} />
       ) : (
@@ -119,33 +127,28 @@ export function DisplayBoard({
 function TablesGrid({ tables }: { tables: readonly LiveTable[] }) {
   const cols = columnsFor(tables.length);
   return (
-    <ol
-      className="grid min-h-0 flex-1 content-start gap-[1.5vh]"
-      style={{
-        gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`,
-        fontSize: cardFontSize(tables.length),
-      }}
-    >
-      {tables.map((table) => (
-        <li key={table.number} className="rounded-box bg-base-200 px-[0.8em] py-[0.5em]">
-          <h2 className="text-[1.25em] leading-snug font-bold">
-            {tableTitle(table.kind, table.number)}
-          </h2>
-          <ul className="leading-snug">
-            {turnOrder(table.seats).map((seat) => (
-              <li key={seatLabel(seat)} className="flex items-baseline gap-[0.5em]">
-                {table.kind !== "bye" && (
-                  <span className={`w-[1.7em] font-mono font-bold ${teamText[seat.team]}`}>
-                    {seatLabel(seat)}
-                  </span>
-                )}
-                <span className="min-w-0 flex-1 truncate">{seat.name}</span>
-              </li>
-            ))}
-          </ul>
-        </li>
-      ))}
-    </ol>
+    <div className="min-h-0 flex-1 [container-type:size]">
+      <ol
+        className="grid content-start gap-[1.5vh]"
+        style={{
+          gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`,
+          fontSize: cardFontSize(tables.length),
+        }}
+      >
+        {tables.map((table) => (
+          <li key={table.number} className="rounded-box bg-base-200 px-[0.8em] py-[0.5em]">
+            <h2 className="text-[1.25em] leading-snug font-bold">
+              {tableTitle(table.kind, table.number)}
+            </h2>
+            <div className="leading-snug">
+              <TeamSeats kind={table.kind} seats={table.seats} compact>
+                {(seat) => <span className="min-w-0 flex-1 truncate">{seat.name}</span>}
+              </TeamSeats>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
   );
 }
 

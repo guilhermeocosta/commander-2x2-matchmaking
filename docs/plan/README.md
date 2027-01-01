@@ -21,6 +21,7 @@ Target: run the 2026-12-12 event (3 rounds) end to end in the app. The Hall da F
 | [P10](P10-export.md)        | Season export                            | done        | P09        | —                             |
 | [P11](P11-dry-run.md)       | Dry run and runbook                      | in_progress | P10        | Yes: phones, testers          |
 | [P12](P12-season-format.md) | Season format                            | review      | P10        | —                             |
+| [P13](P13-grouped-teams.md) | Teams shown together                     | review      | P09        | —                             |
 
 ## Dependency graph
 
