@@ -50,13 +50,9 @@ export function seatLabel(seat: Pick<Seat, "team" | "position">): string {
   return `${seat.team}${seat.position}`;
 }
 
-/** Identifies one player's seat in a round: "2:A1:Ana". */
-export function seatKey(
-  table: number,
-  seat: Pick<Seat, "team" | "position">,
-  name: string
-): string {
-  return `${table}:${seatLabel(seat)}:${name}`;
+/** Identifies one seat: the table's id and "A1". */
+export function seatKey(tableId: string, seat: Pick<Seat, "team" | "position">): string {
+  return `${tableId}:${seatLabel(seat)}`;
 }
 
 /** Seats in turn order: A1, B1, A2, B2 (teammates in opposite corners). */

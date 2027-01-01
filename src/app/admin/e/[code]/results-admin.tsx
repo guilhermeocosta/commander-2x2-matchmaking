@@ -3,7 +3,7 @@
 import { useActionState, useState } from "react";
 
 import type { LiveResult } from "@/core/event-state";
-import { lineupKey, otherPairings } from "@/core/teams";
+import { otherPairings } from "@/core/teams";
 import type { SeatPosition, TableKind, Team } from "@/core/types";
 import {
   outcomeLabel,
@@ -28,6 +28,7 @@ const teamBadge = { A: "badge-primary", B: "badge-info" } as const;
 
 /** One table in the admin results grid. Player ids only reach the admin's own page. */
 export interface ResultTableView {
+  id: string;
   number: number;
   kind: TableKind;
   seats: { team: Team; position: SeatPosition; name: string; playerId: string }[];
@@ -201,9 +202,7 @@ function OverrideForm({
       <input type="hidden" name="round" value={round} />
       <input type="hidden" name="table" value={table.number} />
       <input type="hidden" name="kind" value={table.kind} />
-      {table.kind === "2v2" && (
-        <input type="hidden" name="lineup" value={lineupKey(table.seats, (s) => s.playerId)} />
-      )}
+      <input type="hidden" name="tableId" value={table.id} />
       {table.kind === "2v2" ? (
         <div className="grid grid-cols-3 gap-2">
           {(

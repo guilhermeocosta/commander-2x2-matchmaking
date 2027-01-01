@@ -512,6 +512,7 @@ export async function getLiveRound(
     number: round.number,
     ...toTimerFields(round),
     tables: tableRows.map((t) => ({
+      id: t.id,
       number: t.number,
       kind: t.kind,
       outcome: t.outcome,
@@ -629,25 +630,25 @@ function roundIdsWithStatus(
 }
 
 /**
- * A player's report for table `tableNumber` of round `roundId`. Lands only while the round is
- * open and the admin hasn't set the result, in the same statement, so a report racing "Encerrar
- * rodada" or an override changes nothing. The caller checks the player sits at the table.
+ * A player's report for table `tableId` of round `roundId`. Lands only while the round is open,
+ * the admin hasn't set the result and the table's teams haven't changed, in the same statement,
+ * so a report racing any of those changes nothing. The caller checks the player sits there.
  */
 export async function reportTableResult(input: {
   eventId: string;
   roundId: string;
-  tableNumber: number;
+  tableId: string;
   playerId: string;
   result: StoredResult;
 }): Promise<boolean> {
-  const { eventId, roundId, tableNumber, playerId, result } = input;
+  const { eventId, roundId, tableId, playerId, result } = input;
   const rows = await getDb()
     .update(tables)
     .set({ ...result, reportedBy: playerId, reportedAt: new Date() })
     .where(
       and(
         eq(tables.roundId, roundId),
-        eq(tables.number, tableNumber),
+        eq(tables.id, tableId),
         ne(tables.kind, "bye"),
         eq(tables.overridden, false),
         inArray(tables.roundId, roundIdsWithStatus(eventId, roundId, OPEN_ROUND_STATUSES))
@@ -664,17 +665,17 @@ export async function reportTableResult(input: {
 export async function overrideTableResult(input: {
   eventId: string;
   roundId: string;
-  tableNumber: number;
+  tableId: string;
   result: StoredResult;
 }): Promise<boolean> {
-  const { eventId, roundId, tableNumber, result } = input;
+  const { eventId, roundId, tableId, result } = input;
   const rows = await getDb()
     .update(tables)
     .set({ ...result, reportedBy: null, reportedAt: new Date(), overridden: true })
     .where(
       and(
         eq(tables.roundId, roundId),
-        eq(tables.number, tableNumber),
+        eq(tables.id, tableId),
         ne(tables.kind, "bye"),
         inArray(
           tables.roundId,
@@ -687,34 +688,27 @@ export async function overrideTableResult(input: {
 }
 
 /**
- * Re-seats one table of a round past `draft` and clears its result, in one transaction. A report
- * or an override of the old teams no longer means anything, so the table goes back to "no
- * result" and players can report it again while the round is open. For any other round nothing
- * is deleted, the insert hits the taken seats and the whole batch rolls back.
+ * Gives one table of a round past `draft` new seats and no result, in one transaction. The table
+ * row is replaced, so it gets a new id: a result written for the old teams (a stale screen, or a
+ * report racing this) matches nothing. Players can report again while the round is open. For any
+ * other round nothing is deleted, the insert hits the taken table number and all rolls back.
  */
-export async function replaceTableSeats(input: {
+export async function replaceTable(input: {
   eventId: string;
   roundId: string;
   tableId: string;
+  number: number;
   record: TableRecord;
 }): Promise<void> {
-  const { eventId, roundId, tableId, record } = input;
+  const { eventId, roundId, tableId, number, record } = input;
   const db = getDb();
   const published = roundIdsWithStatus(eventId, roundId, [...OPEN_ROUND_STATUSES, "closed"]);
+  const id = randomUUID();
   await db.batch([
-    db.delete(seats).where(and(eq(seats.tableId, tableId), inArray(seats.roundId, published))),
-    db.insert(seats).values(toSeatRows(tableId, roundId, record)),
-    db
-      .update(tables)
-      .set({
-        outcome: null,
-        gamesA: null,
-        gamesB: null,
-        reportedBy: null,
-        reportedAt: null,
-        overridden: false,
-      })
-      .where(and(eq(tables.id, tableId), inArray(tables.roundId, published))),
+    // Seats go with their table (cascade).
+    db.delete(tables).where(and(eq(tables.id, tableId), inArray(tables.roundId, published))),
+    db.insert(tables).values({ id, roundId, number, kind: record.kind }),
+    db.insert(seats).values(toSeatRows(id, roundId, record)),
   ]);
 }
 

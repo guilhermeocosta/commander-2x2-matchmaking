@@ -12,7 +12,6 @@ import {
   resultFormSchema,
   type ReportBlock,
 } from "@/core/report";
-import { lineupKey } from "@/core/teams";
 import { rosterIdSchema } from "@/core/roster";
 import {
   getEventByCode,
@@ -210,23 +209,22 @@ export async function reportResultAction(
     if (!permission.ok) return { error: reportBlockMessages[permission.block] };
 
     const previous = round.tables.find((t) => t.number === input.table);
-    if (input.kind === "2v2" && input.lineup !== lineupKey(previous?.seats ?? [], (s) => s.name)) {
-      return { error: "As duplas da sua mesa mudaram. Confira e reporte de novo." };
-    }
+    const teamsChanged = "As duplas da sua mesa mudaram. Confira e reporte de novo.";
+    if (!previous || input.tableId !== previous.id) return { error: teamsChanged };
 
     const result = resolveResult(input);
     const stored = await reportTableResult({
       eventId: event.id,
       roundId: round.id,
-      tableNumber: input.table,
+      tableId: previous.id,
       playerId: player.id,
       result,
     });
-    // The round closed or the admin set the result in the meantime.
+    // The round closed, the admin set the result or the teams changed in the meantime.
     if (!stored) {
       return {
         error:
-          "Não deu para salvar: a rodada foi encerrada ou a organização já definiu o resultado.",
+          "Não deu para salvar: a rodada foi encerrada ou a organização mexeu na mesa. Confira.",
       };
     }
     await audit({

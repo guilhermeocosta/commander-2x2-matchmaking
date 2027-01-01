@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { lineupKey, otherPairings, pairAsTeam } from "./teams";
+import { otherPairings, pairAsTeam } from "./teams";
 import type { Seat } from "./types";
 
 /** a and b are team A, c and d team B. */
@@ -45,14 +45,5 @@ describe("otherPairings", () => {
       ["A1:a", "A2:c", "B1:b", "B2:d"],
       ["A1:a", "A2:d", "B1:b", "B2:c"],
     ]);
-  });
-});
-
-describe("lineupKey", () => {
-  const key = (s: readonly Seat[]) => lineupKey(s, (x) => x.playerId);
-
-  it("depends on who is on team A, not on seat order", () => {
-    expect(key([...seats].reverse())).toBe(key(seats));
-    for (const other of otherPairings(seats)) expect(key(other)).not.toBe(key(seats));
   });
 });

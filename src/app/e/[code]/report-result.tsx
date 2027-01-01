@@ -4,7 +4,6 @@ import { useActionState, useState } from "react";
 
 import type { LiveTable } from "@/core/event-state";
 import { resolveResult } from "@/core/report";
-import { lineupKey } from "@/core/teams";
 import type { Outcome, Team } from "@/core/types";
 import { outcomeLabel } from "@/lib/round-copy";
 
@@ -76,7 +75,7 @@ export function ReportResult({
           {state.error}
         </div>
       )}
-      {state.ok && !state.error && (
+      {state.ok && !state.error && current && (
         <div role="status" className="alert alert-success alert-soft">
           {state.ok} {open && "Dá para mudar até a rodada fechar."}
         </div>
@@ -93,7 +92,7 @@ export function ReportResult({
           <input type="hidden" name="round" value={round} />
           <input type="hidden" name="table" value={table.number} />
           <input type="hidden" name="kind" value={table.kind} />
-          <input type="hidden" name="lineup" value={lineupKey(table.seats, (s) => s.name)} />
+          <input type="hidden" name="tableId" value={table.id} />
           {table.kind === "2v2" ? (
             <TwoVsTwoButtons
               names={names}

@@ -25,6 +25,8 @@ export interface LiveResult {
 }
 
 export interface LiveTable {
+  /** Changes when the table's teams do, so a result form can say which teams it showed. */
+  id: string;
   number: number;
   kind: TableKind;
   /** Sorted A1, A2, B1, B2. */
@@ -59,6 +61,7 @@ export interface EventState {
 export interface StoredLiveRound extends TimerFields {
   number: number;
   tables: {
+    id: string;
     number: number;
     kind: TableKind;
     seats: { playerId: string; name: string; team: Team; position: SeatPosition }[];
@@ -116,6 +119,7 @@ export function buildEventState(input: {
     elapsedBeforePauseSec: stored.elapsedBeforePauseSec,
     durationSec: stored.durationSec,
     tables: stored.tables.map((t) => ({
+      id: t.id,
       number: t.number,
       kind: t.kind,
       seats: t.seats

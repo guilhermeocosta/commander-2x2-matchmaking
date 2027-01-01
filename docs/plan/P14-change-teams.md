@@ -29,7 +29,7 @@ P09.
 ## Deliverables
 
 - `src/core/teams.ts` and its tests.
-- `changeTeamsAction` and `replaceTableSeats`; no schema change.
+- `changeTeamsAction` and `replaceTable`; no schema change.
 - The rule in `docs/rules.md` (approved by the organizer, 2027-01-01).
 
 ## Acceptance checks
@@ -42,3 +42,4 @@ P09.
 ## Log
 
 - 2027-01-01: Built on `step/P14-change-teams`. The queries and admin and player actions were run once against an in-memory Postgres (PGlite, with a transaction standing in for `db.batch`), covering the acceptance checks; that harness is not committed. Not yet tried on the deployed app.
+- 2027-01-01: Review found that a name-based check of the old teams could race the change and missed two players with the same name. A team change now replaces the table row, and results are written by table id.

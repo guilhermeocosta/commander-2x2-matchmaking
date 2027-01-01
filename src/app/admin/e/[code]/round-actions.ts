@@ -15,7 +15,7 @@ import {
   type StoredResult,
 } from "@/core/report";
 import { planRound, swapPlayers } from "@/core/rounds";
-import { lineupKey, pairAsTeam } from "@/core/teams";
+import { pairAsTeam } from "@/core/teams";
 import { applyTimerAction, elapsedMs, type TimerAction } from "@/core/timer";
 import {
   closeRound,
@@ -30,7 +30,7 @@ import {
   overrideTableResult,
   publishRound,
   replaceDraftTables,
-  replaceTableSeats,
+  replaceTable,
   toTimerFields,
   updateRoundTimer,
   type RoundTable,
@@ -339,7 +339,7 @@ async function setResult(
   const ok = await overrideTableResult({
     eventId: event.id,
     roundId: state.round.id,
-    tableNumber,
+    tableId: table.row.id,
     result: checked.result,
   });
   if (!ok) return { error: STALE_PAGE };
@@ -379,8 +379,7 @@ export async function overrideResultAction(
       input.table,
       (table) => {
         if (table.row.kind !== input.kind) return { error: STALE_PAGE };
-        const lineup = lineupKey(table.record.seats, (s) => s.playerId);
-        if (input.kind === "2v2" && input.lineup !== lineup) return { error: TEAMS_CHANGED };
+        if (input.tableId !== table.row.id) return { error: TEAMS_CHANGED };
         return { result: resolveResult(input), payload: {} };
       },
       "result_overridden"
@@ -478,10 +477,11 @@ export async function changeTeamsAction(
     }
 
     const next = pairAsTeam(seats, playerA, playerB);
-    await replaceTableSeats({
+    await replaceTable({
       eventId: event.id,
       roundId: state.round.id,
       tableId: table.row.id,
+      number: tableNumber,
       record: { ...table.record, seats: next },
     });
     const team = (list: typeof seats, side: "A" | "B") =>
@@ -508,7 +508,7 @@ export async function changeTeamsAction(
       redraw = ` A rodada ${latest.number} foi sorteada com as duplas antigas: depois, use “Sortear de novo”.`;
     }
   } catch (error) {
-    // Two changes at once: the second one finds the seats taken.
+    // Two changes at once: the second one finds the table number taken.
     if (isUniqueViolation(error)) return { error: STALE_PAGE };
     return { error: GENERIC_ERROR };
   }

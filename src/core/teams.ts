@@ -33,19 +33,3 @@ export function otherPairings<S extends Seat>(seats: readonly S[]): S[][] {
   const [first, , ...opponents] = [...seats].sort(seatOrder);
   return opponents.map((s) => pairAsTeam(seats, first.playerId, s.playerId));
 }
-
-/**
- * Identifies the teams a screen is showing, by who is on team A (ids or names). A result form
- * sends it back, so "Dupla A venceu" tapped on a screen with old teams is refused.
- */
-export function lineupKey<S extends Pick<Seat, "team">>(
-  seats: readonly S[],
-  who: (seat: S) => string
-): string {
-  return JSON.stringify(
-    seats
-      .filter((s) => s.team === "A")
-      .map(who)
-      .sort()
-  );
-}

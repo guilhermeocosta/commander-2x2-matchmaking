@@ -32,7 +32,7 @@ export function LiveRoundAdmin({
   const router = useRouter();
   const round = snapshot.round;
   const unknownSeats = (round?.tables ?? [])
-    .flatMap((t) => t.seats.map((s) => seatKey(t.number, s, s.name)))
+    .flatMap((t) => t.seats.map((s) => seatKey(t.id, s)))
     .filter((key) => !(key in seatIds))
     .join();
   useEffect(() => {
@@ -41,12 +41,13 @@ export function LiveRoundAdmin({
   if (!round) return null;
 
   const tables: ResultTableView[] = round.tables.map((t) => ({
+    id: t.id,
     number: t.number,
     kind: t.kind,
     result: t.result,
     seats: t.seats.map((s) => ({
       ...s,
-      playerId: seatIds[seatKey(t.number, s, s.name)] ?? "",
+      playerId: seatIds[seatKey(t.id, s)] ?? "",
     })),
   }));
   const missing = tablesMissingResults(

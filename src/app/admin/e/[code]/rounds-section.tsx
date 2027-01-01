@@ -51,6 +51,7 @@ export function resultTableViews(
   name: (id: string) => string
 ): ResultTableView[] {
   return state.tables.map(({ row, record }) => ({
+    id: row.id,
     number: row.number,
     kind: row.kind,
     seats: record.seats.map((s) => ({ ...s, name: name(s.playerId) })),
@@ -66,14 +67,11 @@ export function resultTableViews(
   }));
 }
 
-/**
- * `seatKey` → player id, for the live grid (the public snapshot carries names only). The name is
- * part of the key, so a seat whose player changed since this page rendered matches nothing.
- */
-function seatIdMap(state: RoundState, name: (id: string) => string): Record<string, string> {
+/** `seatKey` → player id, for the live grid (the public snapshot carries no player ids). */
+function seatIdMap(state: RoundState): Record<string, string> {
   return Object.fromEntries(
     state.tables.flatMap(({ row, record }) =>
-      record.seats.map((s) => [seatKey(row.number, s, name(s.playerId)), s.playerId])
+      record.seats.map((s) => [seatKey(row.id, s), s.playerId])
     )
   );
 }
@@ -167,11 +165,7 @@ export async function RoundsSection({ event }: { event: EventRow }) {
             )}
 
             {!isDraft && live.round?.number === round.number ? (
-              <LiveRoundAdmin
-                code={event.code}
-                initial={live}
-                seatIds={seatIdMap(current.state, name)}
-              />
+              <LiveRoundAdmin code={event.code} initial={live} seatIds={seatIdMap(current.state)} />
             ) : (
               <RoundTables tables={tableViews(current, name)} />
             )}

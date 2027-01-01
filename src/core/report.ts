@@ -22,8 +22,8 @@ export const resultFormSchema = z.intersection(
   z.object({
     round: z.coerce.number().int().min(1).max(10),
     table: z.coerce.number().int().min(1).max(100),
-    /** 2v2 only: the teams the form showed (`lineupKey` in teams.ts). */
-    lineup: z.string().max(500).optional(),
+    /** The id of the table the form showed; it changes when the table's teams do. */
+    tableId: z.uuid().optional(),
   }),
   z.discriminatedUnion("kind", [
     z.object({ kind: z.literal("2v2"), outcome: z.enum(["A", "B", "draw"]) }),
@@ -39,7 +39,7 @@ export function resultFormFields(formData: FormData) {
     round: formData.get("round"),
     table: formData.get("table"),
     kind: formData.get("kind"),
-    lineup: formData.get("lineup") ?? undefined,
+    tableId: formData.get("tableId") ?? undefined,
     outcome: formData.get("outcome") ?? undefined,
     gamesA: formData.get("gamesA") ?? undefined,
     gamesB: formData.get("gamesB") ?? undefined,
