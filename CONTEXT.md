@@ -39,10 +39,10 @@ The format's source of truth is the rules page on [commander2x2.org/regras](http
 
 ## Season ranking (Hall da Fama)
 
-The 2026 ranking lives in the site repo, in `src/data/leaderboard.json`. Phase 0 reads it for the player roster and exports an updated copy after the event.
+The ranking lives in the site repo, in `src/data/leaderboard.json`. 2026 was one yearly ranking; from 2027 on, each semester is a season. The app reads the file for the player roster and exports an updated copy after the event.
 
 | UI (pt-BR)   | English        | In code                 | Meaning                                                                             |
 | ------------ | -------------- | ----------------------- | ----------------------------------------------------------------------------------- |
-| Hall da Fama | Season ranking | `LeaderboardData`       | The annual ranking on commander2x2.org.                                             |
+| Hall da Fama | Season ranking | `LeaderboardData`       | The season ranking on commander2x2.org.                                             |
 | Jogador      | Season player  | `rosterId` (kebab-case) | A player in `leaderboard.json`, e.g. `guilherme-costa`.                             |
 | Pontuação    | Score          | —                       | `eventsAttended × 1 + wins × 3 + draws × 1`. Computed by the site, not by this app. |

@@ -97,9 +97,9 @@ Match-win % = (wins × 3 + draws × 1) ÷ (matches played × 3), byes counting a
 
 ## Season export
 
-After the event, the app produces an updated copy of the site's `leaderboard.json` for the current season:
+After the event, the app produces an updated copy of the site's `leaderboard.json`, writing into the season that matches the event date. If no season covers that date, nothing is produced.
 
 - Each attending player: `eventsAttended + 1`, plus `wins`, `draws`, `losses` per round played (byes as wins).
-- Players matched to the roster by `rosterId`; new players get a kebab-case id from their name and are flagged for review.
+- Players matched to the roster (all seasons) by `rosterId`; a returning player keeps their id and name in a new season. New players get a kebab-case id from their name and are flagged for review.
 - `updatedAt` set to the event date; player order and `tiebreakRoll` kept.
 - A list of players with 2 or more wins (decklists to collect).
