@@ -353,6 +353,7 @@ function TeamsForm({
         <form action={formAction} className="flex flex-col gap-2 rounded-box bg-base-300 p-3">
           <input type="hidden" name="round" value={round} />
           <input type="hidden" name="table" value={table.number} />
+          <input type="hidden" name="tableId" value={table.id} />
           <input type="hidden" name="playerA" value={picked[0]} />
           <input type="hidden" name="playerB" value={picked[1]} />
           <p className="text-sm">{teamsText(chosen)}</p>

@@ -51,7 +51,7 @@ export interface RoundAdminState {
 const EVENT_NOT_FOUND = "Evento não encontrado.";
 const NOT_A_DRAFT = "Essa rodada não é mais um rascunho. Recarregue a página.";
 const STALE_PAGE = "A página está desatualizada. Recarregue e tente de novo.";
-const TEAMS_CHANGED = "As duplas desta mesa mudaram. Confira antes de definir o resultado.";
+const TEAMS_CHANGED = "As duplas desta mesa mudaram. Recarregue a página e confira.";
 
 /** Every round action starts here: the session is checked on the server, then the event. */
 async function adminEvent(code: string): Promise<EventRow | undefined> {
@@ -438,6 +438,7 @@ const teamSchema = z
   .object({
     round: roundSchema.shape.round,
     table: z.coerce.number().int().min(1).max(100),
+    tableId: z.uuid(),
     playerA: z.uuid(),
     playerB: z.uuid(),
   })
@@ -457,11 +458,12 @@ export async function changeTeamsAction(
   const parsed = teamSchema.safeParse({
     round: formData.get("round"),
     table: formData.get("table"),
+    tableId: formData.get("tableId"),
     playerA: formData.get("playerA"),
     playerB: formData.get("playerB"),
   });
   if (!parsed.success) return { error: "Escolha as novas duplas." };
-  const { round, table: tableNumber, playerA, playerB } = parsed.data;
+  const { round, table: tableNumber, tableId, playerA, playerB } = parsed.data;
 
   let redraw = "";
   try {
@@ -475,6 +477,8 @@ export async function changeTeamsAction(
     if (teamOf.get(playerA) === teamOf.get(playerB)) {
       return { ok: "As duplas já estão assim." };
     }
+    // The screen showed other teams, and maybe not the result this change would clear.
+    if (tableId !== table.row.id) return { error: TEAMS_CHANGED };
 
     const next = pairAsTeam(seats, playerA, playerB);
     await replaceTable({
