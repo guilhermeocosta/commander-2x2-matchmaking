@@ -21,7 +21,7 @@ P09.
 
 ### Out
 
-- Changing a table's teams after publishing (next step).
+- Changing a table's teams after publishing ([P14](P14-change-teams.md)).
 
 ## Deliverables
 

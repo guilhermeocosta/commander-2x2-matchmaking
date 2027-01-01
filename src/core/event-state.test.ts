@@ -23,6 +23,7 @@ function stored(overrides: Partial<StoredLiveRound> = {}): StoredLiveRound {
     durationSec: 3000,
     tables: [
       {
+        id: "t1",
         number: 1,
         kind: "2v2",
         seats: [
@@ -34,6 +35,7 @@ function stored(overrides: Partial<StoredLiveRound> = {}): StoredLiveRound {
         ...noResult,
       },
       {
+        id: "t2",
         number: 2,
         kind: "1v1",
         seats: [
@@ -43,6 +45,7 @@ function stored(overrides: Partial<StoredLiveRound> = {}): StoredLiveRound {
         ...noResult,
       },
       {
+        id: "t3",
         number: 3,
         kind: "bye",
         seats: [{ playerId: "p7", name: "Gil", team: "A", position: 1 }],

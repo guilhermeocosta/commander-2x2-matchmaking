@@ -15,6 +15,7 @@ import {
   type StoredResult,
 } from "@/core/report";
 import { planRound, swapPlayers } from "@/core/rounds";
+import { pairAsTeam } from "@/core/teams";
 import { applyTimerAction, elapsedMs, type TimerAction } from "@/core/timer";
 import {
   closeRound,
@@ -29,6 +30,7 @@ import {
   overrideTableResult,
   publishRound,
   replaceDraftTables,
+  replaceTable,
   toTimerFields,
   updateRoundTimer,
   type RoundTable,
@@ -49,6 +51,7 @@ export interface RoundAdminState {
 const EVENT_NOT_FOUND = "Evento não encontrado.";
 const NOT_A_DRAFT = "Essa rodada não é mais um rascunho. Recarregue a página.";
 const STALE_PAGE = "A página está desatualizada. Recarregue e tente de novo.";
+const TEAMS_CHANGED = "As duplas desta mesa mudaram. Recarregue a página e confira.";
 
 /** Every round action starts here: the session is checked on the server, then the event. */
 async function adminEvent(code: string): Promise<EventRow | undefined> {
@@ -336,7 +339,7 @@ async function setResult(
   const ok = await overrideTableResult({
     eventId: event.id,
     roundId: state.round.id,
-    tableNumber,
+    tableId: table.row.id,
     result: checked.result,
   });
   if (!ok) return { error: STALE_PAGE };
@@ -374,10 +377,11 @@ export async function overrideResultAction(
       event,
       input.round,
       input.table,
-      (table) =>
-        table.row.kind === input.kind
-          ? { result: resolveResult(input), payload: {} }
-          : { error: STALE_PAGE },
+      (table) => {
+        if (table.row.kind !== input.kind) return { error: STALE_PAGE };
+        if (input.tableId !== table.row.id) return { error: TEAMS_CHANGED };
+        return { result: resolveResult(input), payload: {} };
+      },
       "result_overridden"
     );
     if (failed) return failed;
@@ -428,6 +432,94 @@ export async function playerLeftAction(
   }
   refresh();
   return { ok: `Mesa ${tableNumber}: vitória da outra dupla registrada.` };
+}
+
+const teamSchema = z
+  .object({
+    round: roundSchema.shape.round,
+    table: z.coerce.number().int().min(1).max(100),
+    tableId: z.uuid(),
+    playerA: z.uuid(),
+    playerB: z.uuid(),
+  })
+  .refine((v) => v.playerA !== v.playerB);
+
+/**
+ * "Alterar duplas": `playerA` and `playerB` become a team at their 2v2 table, on any round past
+ * `draft`. The table's result is cleared. Asking for the teams it already has changes nothing.
+ */
+export async function changeTeamsAction(
+  code: string,
+  _prev: RoundAdminState,
+  formData: FormData
+): Promise<RoundAdminState> {
+  const event = await adminEvent(code);
+  if (!event) return { error: EVENT_NOT_FOUND };
+  const parsed = teamSchema.safeParse({
+    round: formData.get("round"),
+    table: formData.get("table"),
+    tableId: formData.get("tableId"),
+    playerA: formData.get("playerA"),
+    playerB: formData.get("playerB"),
+  });
+  if (!parsed.success) return { error: "Escolha as novas duplas." };
+  const { round, table: tableNumber, tableId, playerA, playerB } = parsed.data;
+
+  let redraw = "";
+  try {
+    const state = await getRoundState(event.id, round);
+    if (!state || !canOverride(state.round.status)) return { error: STALE_PAGE };
+    const table = state.tables.find((t) => t.row.number === tableNumber);
+    if (!table || table.row.kind !== "2v2") return { error: STALE_PAGE };
+    const { seats } = table.record;
+    const teamOf = new Map(seats.map((s) => [s.playerId, s.team]));
+    if (!teamOf.has(playerA) || !teamOf.has(playerB)) return { error: STALE_PAGE };
+    if (teamOf.get(playerA) === teamOf.get(playerB)) {
+      return { ok: "As duplas já estão assim." };
+    }
+    // The screen showed other teams, and maybe not the result this change would clear.
+    if (tableId !== table.row.id) return { error: TEAMS_CHANGED };
+
+    const next = pairAsTeam(seats, playerA, playerB);
+    await replaceTable({
+      eventId: event.id,
+      roundId: state.round.id,
+      tableId: table.row.id,
+      number: tableNumber,
+      record: { ...table.record, seats: next },
+    });
+    const team = (list: typeof seats, side: "A" | "B") =>
+      list.filter((s) => s.team === side).map((s) => s.playerId);
+    await audit({
+      eventId: event.id,
+      actor: "admin",
+      action: "table_teams_changed",
+      payload: {
+        roundId: state.round.id,
+        round,
+        table: tableNumber,
+        teamA: team(next, "A"),
+        teamB: team(next, "B"),
+        previousTeamA: team(seats, "A"),
+        previousTeamB: team(seats, "B"),
+        previousOutcome: table.row.outcome,
+        previousReportedBy: table.row.reportedBy,
+      },
+    });
+    // A later draft was paired with the old teams and result.
+    const latest = await getLatestRound(event.id);
+    if (latest?.status === "draft" && latest.number > round) {
+      redraw = ` A rodada ${latest.number} foi sorteada com as duplas antigas: depois, use “Sortear de novo”.`;
+    }
+  } catch (error) {
+    // Two changes at once: the second one finds the table number taken.
+    if (isUniqueViolation(error)) return { error: STALE_PAGE };
+    return { error: GENERIC_ERROR };
+  }
+  refresh();
+  return {
+    ok: `Duplas da mesa ${tableNumber} alteradas. A mesa está sem resultado: registre o vencedor de novo.${redraw}`,
+  };
 }
 
 /** "Encerrar rodada": closes the latest round, even with tables still missing a result. */

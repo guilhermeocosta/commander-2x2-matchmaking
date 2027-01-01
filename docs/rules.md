@@ -76,6 +76,7 @@ Every pairing is generated from a stored **seed**, so it can be reproduced. The 
 
 - Any player seated at a table can report its result. There is no confirmation step in Phase 0.
 - The admin sees every result live and can override any of them, at any time.
+- If a 2v2 table played with different teams from the ones paired, the admin can change its teams, during the round or after it closes. The four players stay at that table, its result is cleared and recorded again, and standings and the season export follow the new teams.
 - A round closes when every table has a result (the admin can also close it).
 - Every write is logged in the audit log.
 

@@ -9,6 +9,7 @@ import { loadRoundsContext, type CurrentRound } from "@/lib/rounds";
 import {
   generateBlockMessage,
   roundStatusLabels,
+  seatKey,
   seatLabel,
   tableTitle,
   turnOrder,
@@ -50,6 +51,7 @@ export function resultTableViews(
   name: (id: string) => string
 ): ResultTableView[] {
   return state.tables.map(({ row, record }) => ({
+    id: row.id,
     number: row.number,
     kind: row.kind,
     seats: record.seats.map((s) => ({ ...s, name: name(s.playerId) })),
@@ -65,11 +67,11 @@ export function resultTableViews(
   }));
 }
 
-/** "table:A1" → player id, for the live grid (the public snapshot carries names only). */
+/** `seatKey` → player id, for the live grid (the public snapshot carries no player ids). */
 function seatIdMap(state: RoundState): Record<string, string> {
   return Object.fromEntries(
     state.tables.flatMap(({ row, record }) =>
-      record.seats.map((s) => [`${row.number}:${seatLabel(s)}`, s.playerId])
+      record.seats.map((s) => [seatKey(row.id, s), s.playerId])
     )
   );
 }
