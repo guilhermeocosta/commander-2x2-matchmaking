@@ -12,6 +12,7 @@ import {
   resultFormSchema,
   type ReportBlock,
 } from "@/core/report";
+import { lineupKey } from "@/core/teams";
 import { rosterIdSchema } from "@/core/roster";
 import {
   getEventByCode,
@@ -208,8 +209,12 @@ export async function reportResultAction(
     });
     if (!permission.ok) return { error: reportBlockMessages[permission.block] };
 
-    const result = resolveResult(input);
     const previous = round.tables.find((t) => t.number === input.table);
+    if (input.kind === "2v2" && input.lineup !== lineupKey(previous?.seats ?? [], (s) => s.name)) {
+      return { error: "As duplas da sua mesa mudaram. Confira e reporte de novo." };
+    }
+
+    const result = resolveResult(input);
     const stored = await reportTableResult({
       eventId: event.id,
       roundId: round.id,

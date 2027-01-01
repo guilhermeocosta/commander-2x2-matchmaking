@@ -48,6 +48,7 @@ Uma página para o dia: Medieval Cards, 14:00, 3 rodadas de 50 minutos. O app é
 - **Internet caiu ou o app não abre no meio da rodada:** a rodada continua pela folha impressa. Anote os resultados no papel. Quando voltar, defina cada mesa em **Resultados** (o admin pode alterar a qualquer momento, mesmo depois de fechar a rodada) e **Encerrar rodada**.
 - **O app não volta antes da próxima rodada:** continue o evento no MTG Companion ou no papel a partir da classificação atual (última vista no telão ou na folha). Depois do evento, atualize o ranking do site à mão: o export do app só conta o que está nele.
 - **Resultado errado numa rodada já fechada:** corrija em "Resultados da rodada N"; a classificação se atualiza. Antes de **Gerar rodada N+1**, para o pareamento usar o resultado certo.
+- **Uma mesa jogou com as duplas erradas:** em **Resultados**, abra **Alterar duplas** na mesa e escolha as duplas que jogaram. O resultado da mesa é apagado: registre o vencedor de novo (ou peça para alguém da mesa reportar, se a rodada ainda estiver aberta). Se a rodada seguinte já foi sorteada e ainda não publicada, use **Sortear de novo** depois.
 - **"A página está desatualizada":** recarregue a página e repita.
 
 ## Depois do evento

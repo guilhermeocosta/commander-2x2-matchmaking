@@ -3,6 +3,7 @@
 import { useActionState, useState } from "react";
 
 import type { LiveResult } from "@/core/event-state";
+import { lineupKey, otherPairings } from "@/core/teams";
 import type { SeatPosition, TableKind, Team } from "@/core/types";
 import {
   outcomeLabel,
@@ -10,10 +11,12 @@ import {
   resultStatusLabels,
   seatLabel,
   tableTitle,
+  teamsOf,
   turnOrder,
 } from "@/lib/round-copy";
 
 import {
+  changeTeamsAction,
   closeRoundAction,
   overrideResultAction,
   playerLeftAction,
@@ -89,13 +92,14 @@ export function ResultsGrid({
   );
 }
 
+/** "Ana e Bia". */
+function joinNames(seats: readonly { name: string }[]) {
+  return seats.map((s) => s.name).join(" e ");
+}
+
 function teamNames(table: ResultTableView): Record<Team, string> {
-  const of = (team: Team) =>
-    table.seats
-      .filter((s) => s.team === team)
-      .map((s) => s.name)
-      .join(" e ");
-  return { A: of("A"), B: of("B") };
+  const [a, b] = teamsOf(table.seats);
+  return { A: joinNames(a.seats), B: joinNames(b.seats) };
 }
 
 function TableResultCard({
@@ -160,6 +164,16 @@ function TableResultCard({
               <PlayerLeftForm code={code} round={round} table={table} onDone={onDone} />
             </div>
           </details>
+          {table.kind === "2v2" && (
+            <details className="collapse-arrow collapse bg-base-200">
+              <summary className="collapse-title min-h-0 py-2 text-sm font-medium">
+                Alterar duplas
+              </summary>
+              <div className="collapse-content">
+                <TeamsForm code={code} round={round} table={table} onDone={onDone} />
+              </div>
+            </details>
+          )}
         </>
       )}
     </li>
@@ -187,6 +201,9 @@ function OverrideForm({
       <input type="hidden" name="round" value={round} />
       <input type="hidden" name="table" value={table.number} />
       <input type="hidden" name="kind" value={table.kind} />
+      {table.kind === "2v2" && (
+        <input type="hidden" name="lineup" value={lineupKey(table.seats, (s) => s.playerId)} />
+      )}
       {table.kind === "2v2" ? (
         <div className="grid grid-cols-3 gap-2">
           {(
@@ -284,8 +301,9 @@ function PlayerLeftForm({
         <div className="flex flex-wrap gap-2">
           {turnOrder(table.seats).map((s) => (
             <button
-              key={s.playerId}
+              key={seatLabel(s)}
               type="button"
+              disabled={!s.playerId}
               className="btn btn-xs btn-outline"
               onClick={() => setLeaver(s.playerId)}
             >
@@ -293,6 +311,85 @@ function PlayerLeftForm({
             </button>
           ))}
         </div>
+      )}
+      <Feedback state={state} />
+    </div>
+  );
+}
+
+/** "Alterar duplas": pick one of the other two splits of the table's players, then confirm. */
+function TeamsForm({
+  code,
+  round,
+  table,
+  onDone,
+}: {
+  code: string;
+  round: number;
+  table: ResultTableView;
+  onDone?: () => Promise<void>;
+}) {
+  // The two players who will be team A, while confirming.
+  const [picked, setPicked] = useState<[string, string] | null>(null);
+  const [state, formAction, pending] = useAdminAction(changeTeamsAction, code, async () => {
+    setPicked(null);
+    await onDone?.();
+  });
+  // A seat without an id: the live snapshot is ahead of the page, which is reloading.
+  const options = table.seats.every((s) => s.playerId) ? otherPairings(table.seats) : [];
+  const teamsText = (seats: ResultTableView["seats"]) =>
+    teamsOf(seats).map(({ team, seats: members }) => (
+      <span key={team} className="block min-w-0 break-words">
+        <strong className={team === "A" ? "text-primary" : "text-info"}>Dupla {team}:</strong>{" "}
+        {joinNames(members)}
+      </span>
+    ));
+  const chosen = options.find(
+    (seats) => seats[0].playerId === picked?.[0] && seats[1].playerId === picked[1]
+  );
+
+  return (
+    <div className="flex flex-col gap-2">
+      {chosen && picked ? (
+        <form action={formAction} className="flex flex-col gap-2 rounded-box bg-base-300 p-3">
+          <input type="hidden" name="round" value={round} />
+          <input type="hidden" name="table" value={table.number} />
+          <input type="hidden" name="playerA" value={picked[0]} />
+          <input type="hidden" name="playerB" value={picked[1]} />
+          <p className="text-sm">{teamsText(chosen)}</p>
+          {table.result?.outcome && (
+            <p className="text-sm text-warning">
+              O resultado desta mesa é apagado. Registre o vencedor de novo.
+            </p>
+          )}
+          <div className="flex flex-wrap gap-2">
+            <button type="submit" className="btn btn-sm btn-warning" disabled={pending}>
+              Confirmar
+            </button>
+            <button
+              type="button"
+              className="btn btn-sm btn-ghost"
+              disabled={pending}
+              onClick={() => setPicked(null)}
+            >
+              Cancelar
+            </button>
+          </div>
+        </form>
+      ) : (
+        <>
+          <p className="text-sm text-base-content/70">A mesa jogou com outras duplas? Escolha:</p>
+          {options.map((seats) => (
+            <button
+              key={seats[1].playerId}
+              type="button"
+              className="btn btn-sm btn-soft h-auto justify-start py-2 text-left font-normal"
+              onClick={() => setPicked([seats[0].playerId, seats[1].playerId])}
+            >
+              <span className="min-w-0">{teamsText(seats)}</span>
+            </button>
+          ))}
+        </>
       )}
       <Feedback state={state} />
     </div>

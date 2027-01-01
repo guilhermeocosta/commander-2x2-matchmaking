@@ -686,6 +686,38 @@ export async function overrideTableResult(input: {
   return rows.length > 0;
 }
 
+/**
+ * Re-seats one table of a round past `draft` and clears its result, in one transaction. A report
+ * or an override of the old teams no longer means anything, so the table goes back to "no
+ * result" and players can report it again while the round is open. For any other round nothing
+ * is deleted, the insert hits the taken seats and the whole batch rolls back.
+ */
+export async function replaceTableSeats(input: {
+  eventId: string;
+  roundId: string;
+  tableId: string;
+  record: TableRecord;
+}): Promise<void> {
+  const { eventId, roundId, tableId, record } = input;
+  const db = getDb();
+  const published = roundIdsWithStatus(eventId, roundId, [...OPEN_ROUND_STATUSES, "closed"]);
+  await db.batch([
+    db.delete(seats).where(and(eq(seats.tableId, tableId), inArray(seats.roundId, published))),
+    db.insert(seats).values(toSeatRows(tableId, roundId, record)),
+    db
+      .update(tables)
+      .set({
+        outcome: null,
+        gamesA: null,
+        gamesB: null,
+        reportedBy: null,
+        reportedAt: null,
+        overridden: false,
+      })
+      .where(and(eq(tables.id, tableId), inArray(tables.roundId, published))),
+  ]);
+}
+
 /** Open → `closed`. Returns false when the round wasn't open (already closed, or a draft). */
 export async function closeRound(eventId: string, roundId: string): Promise<boolean> {
   const rows = await getDb()
