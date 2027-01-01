@@ -51,6 +51,18 @@ function ExportResult({ data }: { data: ExportData }) {
         {data.newPlayers.length} {data.newPlayers.length === 1 ? "novo" : "novos"}.
       </p>
 
+      {data.season && (
+        <p className="text-sm">
+          Temporada: <strong>{data.season.name}</strong>
+        </p>
+      )}
+      {data.season?.aheadOfSite && (
+        <div role="alert" className="alert alert-warning alert-soft text-sm">
+          O site ainda mostra uma temporada anterior. Troque o currentSeason no arquivo antes de
+          publicar.
+        </div>
+      )}
+
       {data.newPlayers.length > 0 && (
         <div
           role="alert"

@@ -42,6 +42,54 @@ describe("parseRoster", () => {
   });
 });
 
+describe("parseRoster with seasons", () => {
+  const json = {
+    currentSeason: "2027-1",
+    seasons: [
+      {
+        startDate: "2026-01-01",
+        players: [
+          { id: "arthur", name: "Arthur" },
+          { id: "zeca", name: "Zeca" },
+        ],
+      },
+      { startDate: "2027-01-01", players: [{ id: "arthur", name: "Arthur Castro" }] },
+    ],
+  };
+
+  it("lists the players of every season once, with the latest name", () => {
+    expect(parseRoster(json)).toEqual([
+      { id: "arthur", name: "Arthur Castro" },
+      { id: "zeca", name: "Zeca" },
+    ]);
+  });
+
+  it("keeps past players when the current season is still empty", () => {
+    const empty = { seasons: [{ startDate: "2027-07-01", players: [] }, ...json.seasons] };
+    expect(parseRoster(empty).map((p) => p.id)).toEqual(["arthur", "zeca"]);
+  });
+
+  it("caps the list across seasons", () => {
+    const season = (year: number) => ({
+      startDate: `${year}-01-01`,
+      players: Array.from({ length: 1500 }, (_, i) => ({ id: `p-${year}-${i}`, name: "P" })),
+    });
+    expect(parseRoster({ seasons: [season(2027), season(2028)] })).toHaveLength(2000);
+  });
+
+  it("cuts a season that is longer than the cap instead of dropping it", () => {
+    const players = Array.from({ length: 2001 }, (_, i) => ({ id: `p-${i}`, name: "P" }));
+    expect(parseRoster({ seasons: [{ startDate: "2027-01-01", players }] })).toHaveLength(2000);
+    expect(parseRoster({ players })).toHaveLength(2000);
+  });
+
+  it("skips invalid seasons", () => {
+    const bad = { seasons: [null, { players: "nope" }, ...json.seasons] };
+    expect(parseRoster(bad)).toEqual(parseRoster(json));
+    expect(parseRoster({ seasons: "nope" })).toEqual([]);
+  });
+});
+
 describe("search", () => {
   const roster = [
     { id: "claudio-bonfim", name: "Cláudio Bonfim" },
