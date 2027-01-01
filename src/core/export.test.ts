@@ -2,19 +2,27 @@ import { describe, expect, it } from "vitest";
 import { ZodError } from "zod";
 
 import {
-  applyEventToLeaderboard,
+  applyEventToLeaderboard as applyToAnyFormat,
   decklistsToCollect,
   eventResults,
   formatLeaderboard,
   kebabId,
+  NoSeasonError,
   type EventResult,
   type ExportPlayer,
-  type Leaderboard,
+  type SeasonalLeaderboard,
+  type YearlyLeaderboard,
 } from "./export.ts";
 import { bye, oneVsOne, twoVsTwo } from "./test-helpers.ts";
 import type { RoundRecord } from "./types.ts";
 
-function input(): Leaderboard {
+/** The export of a yearly file, typed as one. */
+function applyEventToLeaderboard(...args: Parameters<typeof applyToAnyFormat>) {
+  const result = applyToAnyFormat(...args);
+  return { ...result, leaderboard: result.leaderboard as YearlyLeaderboard };
+}
+
+function input(): YearlyLeaderboard {
   return {
     updatedAt: "2026-10-18",
     year: 2026,
@@ -153,6 +161,11 @@ describe("applyEventToLeaderboard", () => {
     expect(() => applyEventToLeaderboard(input(), [], "12/12/2026")).toThrow(ZodError);
   });
 
+  it("refuses an event dated outside the file's year", () => {
+    expect(() => applyEventToLeaderboard(input(), [], "2027-01-16")).toThrow(NoSeasonError);
+    expect(() => applyEventToLeaderboard(input(), [], "2025-12-13")).toThrow(NoSeasonError);
+  });
+
   it("rejects two results with the same roster id", () => {
     expect(() =>
       applyEventToLeaderboard(
@@ -161,6 +174,120 @@ describe("applyEventToLeaderboard", () => {
         "2026-12-12"
       )
     ).toThrow(/roster id/);
+  });
+});
+
+describe("applyEventToLeaderboard with seasons", () => {
+  const season = (
+    id: string,
+    startDate: string,
+    endDate: string,
+    players: YearlyLeaderboard["players"]
+  ) => ({ id, name: `Temporada ${id}`, startDate, endDate, players });
+
+  /** 2026 (yearly), the first semester of 2027 (empty) and the second. */
+  function seasons(): SeasonalLeaderboard {
+    return {
+      updatedAt: "2026-12-05",
+      currentSeason: "2027-1",
+      seasons: [
+        {
+          ...season("2027-1", "2027-01-01", "2027-06-30", []),
+          goalPoints: 35,
+          potPerEntry: 5,
+        },
+        season("2026", "2026-01-01", "2026-12-31", input().players),
+        season("2027-2", "2027-07-01", "2027-12-31", []),
+      ],
+    };
+  }
+
+  const apply = (file: unknown, results: EventResult[], date: string) => {
+    const result = applyToAnyFormat(file, results, date);
+    return { ...result, leaderboard: result.leaderboard as SeasonalLeaderboard };
+  };
+
+  it("writes into the season covering the date and leaves the others alone", () => {
+    const before = seasons();
+    const { leaderboard, season } = apply(before, [line("arthur", "A", 2, 0, 1)], "2027-01-16");
+    expect(season).toEqual({ name: "Temporada 2027-1", isCurrent: true });
+    expect(leaderboard.updatedAt).toBe("2027-01-16");
+    expect(leaderboard.currentSeason).toBe("2027-1");
+    expect(leaderboard.seasons[0]).toMatchObject({ goalPoints: 35, potPerEntry: 5 });
+    expect(leaderboard.seasons[0].players).toHaveLength(1);
+    expect(leaderboard.seasons[1]).toBe(before.seasons[1]);
+    expect(leaderboard.seasons[2]).toBe(before.seasons[2]);
+  });
+
+  it("keeps a returning player's id, name and avatar, with fresh stats and no dice roll", () => {
+    const { leaderboard, newPlayers } = apply(
+      seasons(),
+      [line("jose-coutinho", "Zé", 2, 1, 0)],
+      "2027-01-16"
+    );
+    expect(newPlayers).toEqual([]);
+    expect(leaderboard.seasons[0].players).toEqual([
+      {
+        id: "jose-coutinho",
+        name: "José Coutinho",
+        avatar: "https://example.com/jose.png",
+        stats: { eventsAttended: 1, wins: 2, draws: 1, losses: 0 },
+      },
+    ]);
+  });
+
+  it("adds to a player already in the season", () => {
+    const first = apply(seasons(), [line("arthur", "A", 2, 0, 1)], "2027-01-16").leaderboard;
+    const { leaderboard, newPlayers } = apply(first, [line("arthur", "A", 3, 0, 0)], "2027-02-13");
+    expect(newPlayers).toEqual([]);
+    expect(leaderboard.seasons[0].players).toHaveLength(1);
+    expect(leaderboard.seasons[0].players[0].stats).toEqual({
+      eventsAttended: 2,
+      wins: 5,
+      draws: 0,
+      losses: 1,
+    });
+  });
+
+  it("takes the latest name of a player ranked in several seasons", () => {
+    const file = seasons();
+    file.seasons[0].players = [{ ...input().players[0], name: "Arthur C." }];
+    const { leaderboard } = apply(file, [line("arthur", "A", 1, 0, 0)], "2027-07-10");
+    expect(leaderboard.seasons[2].players[0].name).toBe("Arthur C.");
+  });
+
+  it("makes new ids unique across all seasons", () => {
+    const { newPlayers } = apply(seasons(), [line(null, "Ana Lima", 0, 0, 3)], "2027-01-16");
+    expect(newPlayers).toEqual([{ id: "ana-lima-2", name: "Ana Lima", reason: "unmatched" }]);
+  });
+
+  it("says when the event's season isn't the one the site shows", () => {
+    const { season } = apply(seasons(), [], "2027-07-10");
+    expect(season).toEqual({ name: "Temporada 2027-2", isCurrent: false });
+  });
+
+  it("includes the first and last day of a season", () => {
+    expect(apply(seasons(), [], "2027-06-30").season?.name).toBe("Temporada 2027-1");
+    expect(apply(seasons(), [], "2027-07-01").season?.name).toBe("Temporada 2027-2");
+  });
+
+  it("refuses a date that no season, or more than one, covers", () => {
+    expect(() => apply(seasons(), [], "2028-01-15")).toThrow(NoSeasonError);
+    const overlapping = seasons();
+    overlapping.seasons[2].startDate = "2027-06-01";
+    expect(() => apply(overlapping, [], "2027-06-12")).toThrow(NoSeasonError);
+  });
+
+  it("rejects a file that doesn't match the site's schema", () => {
+    const unknownCurrent = { ...seasons(), currentSeason: "2030" };
+    expect(() => apply(unknownCurrent, [], "2027-01-16")).toThrow(ZodError);
+    const extra = { ...seasons(), year: 2027 };
+    expect(() => apply(extra, [], "2027-01-16")).toThrow(ZodError);
+  });
+
+  it("rejects two results with the same roster id, even before it is in the season", () => {
+    const twice = [line("arthur", "A", 1, 0, 0), line("arthur", "B", 1, 0, 0)];
+    expect(() => apply(seasons(), twice, "2027-01-16")).toThrow(/roster id/);
   });
 });
 

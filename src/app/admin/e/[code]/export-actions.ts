@@ -8,7 +8,9 @@ import {
   decklistsToCollect,
   eventResults,
   formatLeaderboard,
+  NoSeasonError,
   type NewPlayer,
+  type TargetSeason,
 } from "@/core/export";
 import { getEventByCode, getRoundRecords, listEventPlayers } from "@/db/queries";
 import { isAdmin, LOGIN_PATH } from "@/lib/auth";
@@ -27,6 +29,7 @@ export interface ExportData {
   json: string;
   /** `updatedAt` of the file fetched from the site, as YYYY-MM-DD. */
   sourceUpdatedAt: string;
+  season: TargetSeason | null;
   updatedCount: number;
   newPlayers: NewPlayer[];
   decklists: ExportDecklist[];
@@ -45,6 +48,8 @@ const FETCH_FAILED =
   "Não foi possível baixar o leaderboard.json do site. Tente de novo em alguns minutos.";
 const SCHEMA_CHANGED =
   "O leaderboard.json do site não tem o formato esperado (o site mudou?). Nada foi gerado.";
+const NO_SEASON =
+  "Nenhuma temporada do leaderboard.json cobre a data deste evento. Nada foi gerado.";
 
 /** Builds the updated season file from the finished event. Reads only; writes nothing. */
 export async function exportLeaderboardAction(
@@ -75,6 +80,7 @@ export async function exportLeaderboardAction(
   try {
     exported = applyEventToLeaderboard(file, results, event.date);
   } catch (error) {
+    if (error instanceof NoSeasonError) return { error: NO_SEASON };
     return { error: error instanceof ZodError ? SCHEMA_CHANGED : GENERIC_ERROR };
   }
 
@@ -82,6 +88,7 @@ export async function exportLeaderboardAction(
     data: {
       json: formatLeaderboard(exported.leaderboard),
       sourceUpdatedAt: (file as { updatedAt: string }).updatedAt,
+      season: exported.season,
       updatedCount: results.length - exported.newPlayers.length,
       newPlayers: exported.newPlayers,
       decklists: decklistsToCollect(results).map(({ name, wins, draws, losses }) => ({

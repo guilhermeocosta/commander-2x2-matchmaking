@@ -1,6 +1,7 @@
 /**
- * The season roster: the players listed in the site's `leaderboard.json`. Only `id` and `name`
- * are read. The file is external data, so every entry is validated and bad ones are dropped.
+ * The season roster: every player listed in the site's `leaderboard.json`, in any season. Only
+ * `id` and `name` are read. The file is external data, so every entry is validated and bad ones
+ * are dropped.
  */
 import { z } from "zod";
 
@@ -20,18 +21,36 @@ const entrySchema = z.object({
   name: z.string().trim().min(1).max(60),
 });
 
-const fileSchema = z.object({ players: z.array(z.unknown()).max(2000) });
+const playersSchema = z.array(z.unknown()).max(2000);
+const yearlyFileSchema = z.object({ players: playersSchema });
+const seasonalFileSchema = z.object({ seasons: z.array(z.unknown()).max(200) });
+const seasonSchema = z.object({ startDate: z.iso.date(), players: playersSchema });
+
+/** The file's raw player entries; with seasons, the newest season's first. */
+function rawPlayers(json: unknown): unknown[] {
+  const seasonal = seasonalFileSchema.safeParse(json);
+  if (!seasonal.success) {
+    const yearly = yearlyFileSchema.safeParse(json);
+    return yearly.success ? yearly.data.players : [];
+  }
+  return seasonal.data.seasons
+    .flatMap((raw) => {
+      const season = seasonSchema.safeParse(raw);
+      return season.success ? [season.data] : [];
+    })
+    .toSorted((a, b) => b.startDate.localeCompare(a.startDate))
+    .flatMap((season) => season.players);
+}
 
 /**
- * Parses a `leaderboard.json` body into roster entries, sorted by name (pt-BR). Invalid entries
- * and duplicate ids are skipped; anything that isn't a leaderboard at all yields an empty roster.
+ * Parses a `leaderboard.json` body into roster entries, sorted by name (pt-BR). A player in more
+ * than one season is listed once, with the latest name. Invalid entries are skipped; anything
+ * that isn't a leaderboard at all yields an empty roster.
  */
 export function parseRoster(json: unknown): RosterEntry[] {
-  const file = fileSchema.safeParse(json);
-  if (!file.success) return [];
   const seen = new Set<string>();
   const entries: RosterEntry[] = [];
-  for (const raw of file.data.players) {
+  for (const raw of rawPlayers(json)) {
     const entry = entrySchema.safeParse(raw);
     if (!entry.success || seen.has(entry.data.id)) continue;
     seen.add(entry.data.id);
