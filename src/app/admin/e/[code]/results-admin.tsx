@@ -132,7 +132,9 @@ function TableResultCard({
           <ul className="flex flex-col gap-1 text-sm">
             {(["A", "B"] as const).map((team) => (
               <li key={team} className="flex items-center gap-2">
-                <span className={`badge badge-sm w-8 font-mono ${teamBadge[team]}`}>{team}</span>
+                <span className={`badge badge-sm w-16 shrink-0 ${teamBadge[team]}`}>
+                  {table.kind === "2v2" ? `Dupla ${team}` : team}
+                </span>
                 <span className="min-w-0 flex-1 truncate">{names[team]}</span>
               </li>
             ))}
