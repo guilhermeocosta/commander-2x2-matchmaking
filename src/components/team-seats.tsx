@@ -4,7 +4,8 @@ import { seatLabel, teamsOf, turnOrder } from "@/lib/round-copy";
 const labelColor = { A: "text-primary", B: "text-info" } as const;
 const boxColor = {
   A: "border-primary bg-primary/10",
-  B: "border-info bg-info/10",
+  // A lighter tint than A: it keeps the small blue labels above 4.5:1 contrast.
+  B: "border-info bg-info/7",
 } as const;
 
 /**
