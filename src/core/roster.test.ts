@@ -69,6 +69,14 @@ describe("parseRoster with seasons", () => {
     expect(parseRoster(empty).map((p) => p.id)).toEqual(["arthur", "zeca"]);
   });
 
+  it("caps the list across seasons", () => {
+    const season = (year: number) => ({
+      startDate: `${year}-01-01`,
+      players: Array.from({ length: 1500 }, (_, i) => ({ id: `p-${year}-${i}`, name: "P" })),
+    });
+    expect(parseRoster({ seasons: [season(2027), season(2028)] })).toHaveLength(2000);
+  });
+
   it("skips invalid seasons", () => {
     const bad = { seasons: [null, { players: "nope" }, ...json.seasons] };
     expect(parseRoster(bad)).toEqual(parseRoster(json));

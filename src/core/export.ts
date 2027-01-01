@@ -51,15 +51,20 @@ export const yearlyLeaderboardSchema = z.strictObject({
   players: playersSchema,
 });
 
-export const seasonSchema = z.strictObject({
-  id: z.string(),
-  name: z.string(),
-  startDate: IsoDate,
-  endDate: IsoDate,
-  goalPoints: z.number().int().positive().optional(),
-  potPerEntry: z.number().int().positive().optional(),
-  players: playersSchema,
-});
+export const seasonSchema = z
+  .strictObject({
+    id: z.string().regex(/^\d{4}(-[12])?$/, "Expected YYYY or YYYY-1 / YYYY-2"),
+    name: z.string(),
+    startDate: IsoDate,
+    endDate: IsoDate,
+    goalPoints: z.number().int().positive().optional(),
+    potPerEntry: z.number().int().positive().optional(),
+    players: playersSchema,
+  })
+  .refine((season) => season.startDate <= season.endDate, {
+    message: "startDate must be on or before endDate",
+    path: ["endDate"],
+  });
 
 export const seasonalLeaderboardSchema = z
   .strictObject({
@@ -172,10 +177,10 @@ export interface ExportResult {
   newPlayers: NewPlayer[];
 }
 
-/** No season of the file covers the event date, so there is nowhere to write the results. */
+/** Not exactly one season covers the event date, so there is nowhere to write the results. */
 export class NoSeasonError extends Error {
   constructor(eventDate: string) {
-    super(`No season covers ${eventDate}`);
+    super(`Not exactly one season covers ${eventDate}`);
     this.name = "NoSeasonError";
   }
 }
@@ -238,7 +243,7 @@ function seasonalTarget(file: unknown, eventDate: string): Target {
  * `tiebreakRoll`, untouched players and other seasons are kept as they are; `updatedAt` becomes
  * `eventDate`.
  *
- * Throws a NoSeasonError when no season covers the date, a ZodError when the input or the output
+ * Throws a NoSeasonError when none or more than one season covers the date, a ZodError when the input or the output
  * doesn't match the site's schema, and an Error when two results share a roster id.
  */
 export function applyEventToLeaderboard(

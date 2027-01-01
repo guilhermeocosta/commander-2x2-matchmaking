@@ -21,7 +21,10 @@ const entrySchema = z.object({
   name: z.string().trim().min(1).max(60),
 });
 
-const playersSchema = z.array(z.unknown()).max(2000);
+/** Most names listed, over all seasons: the list is sent to the public join page. */
+const MAX_ENTRIES = 2000;
+
+const playersSchema = z.array(z.unknown()).max(MAX_ENTRIES);
 const yearlyFileSchema = z.object({ players: playersSchema });
 const seasonalFileSchema = z.object({ seasons: z.array(z.unknown()).max(200) });
 const seasonSchema = z.object({ startDate: z.iso.date(), players: playersSchema });
@@ -55,6 +58,7 @@ export function parseRoster(json: unknown): RosterEntry[] {
     if (!entry.success || seen.has(entry.data.id)) continue;
     seen.add(entry.data.id);
     entries.push({ id: entry.data.id, name: entry.data.name });
+    if (entries.length === MAX_ENTRIES) break;
   }
   return entries.sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
 }

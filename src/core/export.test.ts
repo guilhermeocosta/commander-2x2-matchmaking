@@ -285,6 +285,15 @@ describe("applyEventToLeaderboard with seasons", () => {
     expect(() => apply(extra, [], "2027-01-16")).toThrow(ZodError);
   });
 
+  it("rejects a season id or date range the site would reject", () => {
+    const badId = seasons();
+    badId.seasons[2].id = "2027-3";
+    expect(() => apply(badId, [], "2027-01-16")).toThrow(ZodError);
+    const inverted = seasons();
+    inverted.seasons[2].endDate = "2027-06-01";
+    expect(() => apply(inverted, [], "2027-01-16")).toThrow(ZodError);
+  });
+
   it("rejects two results with the same roster id, even before it is in the season", () => {
     const twice = [line("arthur", "A", 1, 0, 0), line("arthur", "B", 1, 0, 0)];
     expect(() => apply(seasons(), twice, "2027-01-16")).toThrow(/roster id/);

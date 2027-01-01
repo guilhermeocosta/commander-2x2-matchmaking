@@ -49,7 +49,7 @@ const FETCH_FAILED =
 const SCHEMA_CHANGED =
   "O leaderboard.json do site não tem o formato esperado (o site mudou?). Nada foi gerado.";
 const NO_SEASON =
-  "Nenhuma temporada do leaderboard.json cobre a data deste evento. Nada foi gerado.";
+  "A data deste evento precisa cair em exatamente uma temporada do leaderboard.json. Confira as datas das temporadas. Nada foi gerado.";
 
 /** Builds the updated season file from the finished event. Reads only; writes nothing. */
 export async function exportLeaderboardAction(
