@@ -24,7 +24,9 @@ const entrySchema = z.object({
 /** Most names listed, over all seasons: the list is sent to the public join page. */
 const MAX_ENTRIES = 2000;
 
-const playersSchema = z.array(z.unknown()).max(MAX_ENTRIES);
+// Not capped here: rejecting a long list would drop a whole season. `parseRoster` stops at
+// MAX_ENTRIES, and the download is capped in bytes.
+const playersSchema = z.array(z.unknown());
 const yearlyFileSchema = z.object({ players: playersSchema });
 const seasonalFileSchema = z.object({ seasons: z.array(z.unknown()).max(200) });
 const seasonSchema = z.object({ startDate: z.iso.date(), players: playersSchema });

@@ -77,6 +77,12 @@ describe("parseRoster with seasons", () => {
     expect(parseRoster({ seasons: [season(2027), season(2028)] })).toHaveLength(2000);
   });
 
+  it("cuts a season that is longer than the cap instead of dropping it", () => {
+    const players = Array.from({ length: 2001 }, (_, i) => ({ id: `p-${i}`, name: "P" }));
+    expect(parseRoster({ seasons: [{ startDate: "2027-01-01", players }] })).toHaveLength(2000);
+    expect(parseRoster({ players })).toHaveLength(2000);
+  });
+
   it("skips invalid seasons", () => {
     const bad = { seasons: [null, { players: "nope" }, ...json.seasons] };
     expect(parseRoster(bad)).toEqual(parseRoster(json));
