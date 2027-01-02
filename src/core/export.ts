@@ -2,86 +2,15 @@
  * Season export: applies one finished event to the site's `leaderboard.json` (see "Season export"
  * in docs/rules.md). Pure: the caller fetches the file and the event's rounds.
  */
-import { z } from "zod";
-
+import {
+  LeaderboardDataSchema,
+  type LeaderboardData,
+  type Player as LeaderboardPlayer,
+} from "./leaderboard.ts";
 import { playerResults } from "./results.ts";
+import { IsoDate } from "./site-schema.ts";
 import { record } from "./standings.ts";
 import type { PlayerId, RoundRecord } from "./types.ts";
-
-// --- Copy of the site's schema (guilhermeocosta/commander-2x2, src/schemas/leaderboard.ts) ---
-// Kept strict on purpose: if the site adds or renames a field, the export fails loudly instead
-// of silently dropping data. Update this copy when the site's schema changes.
-//
-// Two shapes are accepted while the site moves from one yearly ranking (`year` + `players`) to
-// one season per semester (`seasons`), so the site and this app don't have to ship together.
-
-const IsoDate = z.iso.date();
-const HttpsUrl = z.url({ protocol: /^https$/ });
-
-export const playerStatsSchema = z.strictObject({
-  eventsAttended: z.number().int().min(0),
-  wins: z.number().int().min(0),
-  draws: z.number().int().min(0),
-  losses: z.number().int().min(0),
-});
-
-export const leaderboardPlayerSchema = z.strictObject({
-  id: z.string(),
-  name: z.string(),
-  avatar: HttpsUrl.nullable(),
-  stats: playerStatsSchema,
-  tiebreakRoll: z.number().int().min(1).optional(),
-});
-
-function uniqueIds(items: readonly { id: string }[], ctx: z.RefinementCtx) {
-  const seen = new Set<string>();
-  items.forEach((item, index) => {
-    if (seen.has(item.id)) {
-      ctx.addIssue({ code: "custom", message: `Duplicate id: ${item.id}`, path: [index, "id"] });
-    }
-    seen.add(item.id);
-  });
-}
-
-const playersSchema = z.array(leaderboardPlayerSchema).superRefine(uniqueIds);
-
-export const yearlyLeaderboardSchema = z.strictObject({
-  updatedAt: IsoDate,
-  year: z.number().int(),
-  players: playersSchema,
-});
-
-export const seasonSchema = z
-  .strictObject({
-    id: z.string().regex(/^\d{4}(-[12])?$/, "Expected YYYY or YYYY-1 / YYYY-2"),
-    name: z.string(),
-    startDate: IsoDate,
-    endDate: IsoDate,
-    goalEvents: z.number().int().positive().optional(),
-    potPerEntry: z.number().int().positive().optional(),
-    players: playersSchema,
-  })
-  .refine((season) => season.startDate <= season.endDate, {
-    message: "startDate must be on or before endDate",
-    path: ["endDate"],
-  });
-
-export const seasonalLeaderboardSchema = z
-  .strictObject({
-    updatedAt: IsoDate,
-    currentSeason: z.string(),
-    seasons: z.array(seasonSchema).superRefine(uniqueIds),
-  })
-  .refine((data) => data.seasons.some((season) => season.id === data.currentSeason), {
-    message: "currentSeason must be the id of one of the seasons",
-    path: ["currentSeason"],
-  });
-
-export type LeaderboardPlayer = z.infer<typeof leaderboardPlayerSchema>;
-export type YearlyLeaderboard = z.infer<typeof yearlyLeaderboardSchema>;
-export type Season = z.infer<typeof seasonSchema>;
-export type SeasonalLeaderboard = z.infer<typeof seasonalLeaderboardSchema>;
-export type Leaderboard = YearlyLeaderboard | SeasonalLeaderboard;
 
 // --- Event results ---
 
@@ -163,7 +92,7 @@ export interface NewPlayer {
   reason: "unmatched" | "missing-roster-id";
 }
 
-/** The season the event was written into; only for files with `seasons`. */
+/** The season the event was written into. */
 export interface TargetSeason {
   name: string;
   /**
@@ -174,8 +103,8 @@ export interface TargetSeason {
 }
 
 export interface ExportResult {
-  leaderboard: Leaderboard;
-  season: TargetSeason | null;
+  leaderboard: LeaderboardData;
+  season: TargetSeason;
   /** Players never ranked before, to review before committing the file. */
   newPlayers: NewPlayer[];
 }
@@ -188,39 +117,23 @@ export class NoSeasonError extends Error {
   }
 }
 
-const isSeasonal = (file: unknown) =>
-  typeof file === "object" && file !== null && "seasons" in file;
-
 /** Where the event goes: the players it adds to, everyone ranked before, and how to write back. */
 interface Target {
   players: LeaderboardPlayer[];
   /** Latest entry of every player id in the file, in any season. */
   known: Map<string, LeaderboardPlayer>;
-  season: TargetSeason | null;
-  write: (players: LeaderboardPlayer[]) => Leaderboard;
+  season: TargetSeason;
+  write: (players: LeaderboardPlayer[]) => LeaderboardData;
 }
 
 const byId = (players: readonly LeaderboardPlayer[]) => new Map(players.map((p) => [p.id, p]));
 
-// Both functions validate but keep the caller's objects: Zod rebuilds them in schema key order,
-// and untouched players must serialize exactly as they came in. The schemas are strict and have
-// no transforms, so a value that parses already has the parsed type.
-
-function yearlyTarget(file: unknown, eventDate: string): Target {
-  yearlyLeaderboardSchema.parse(file);
-  const input = file as YearlyLeaderboard;
-  if (!eventDate.startsWith(`${input.year}-`)) throw new NoSeasonError(eventDate);
-  return {
-    players: input.players,
-    known: byId(input.players),
-    season: null,
-    write: (players) => ({ ...input, updatedAt: eventDate, players }),
-  };
-}
-
-function seasonalTarget(file: unknown, eventDate: string): Target {
-  seasonalLeaderboardSchema.parse(file);
-  const input = file as SeasonalLeaderboard;
+function findTarget(file: unknown, eventDate: string): Target {
+  // Validate but keep the caller's objects: Zod rebuilds them in schema key order, and untouched
+  // players must serialize exactly as they came in. The schema is strict and has no transforms,
+  // so a value that parses already has the parsed type.
+  LeaderboardDataSchema.parse(file);
+  const input = file as LeaderboardData;
   // ISO dates compare correctly as strings. Overlapping seasons are ambiguous: refuse.
   const covering = input.seasons.filter((s) => s.startDate <= eventDate && eventDate <= s.endDate);
   if (covering.length !== 1) throw new NoSeasonError(eventDate);
@@ -257,9 +170,7 @@ export function applyEventToLeaderboard(
   eventDate: string
 ): ExportResult {
   IsoDate.parse(eventDate);
-  const target = isSeasonal(leaderboard)
-    ? seasonalTarget(leaderboard, eventDate)
-    : yearlyTarget(leaderboard, eventDate);
+  const target = findTarget(leaderboard, eventDate);
 
   const byRosterId = new Map<string, EventResult>();
   const unmatched: EventResult[] = [];
@@ -315,11 +226,11 @@ export function applyEventToLeaderboard(
   }
 
   const output = target.write(players);
-  (isSeasonal(output) ? seasonalLeaderboardSchema : yearlyLeaderboardSchema).parse(output);
+  LeaderboardDataSchema.parse(output);
   return { leaderboard: output, season: target.season, newPlayers };
 }
 
 /** The file as the site's Prettier writes it: 2-space indent and a trailing newline. */
-export function formatLeaderboard(leaderboard: Leaderboard): string {
+export function formatLeaderboard(leaderboard: LeaderboardData): string {
   return `${JSON.stringify(leaderboard, null, 2)}\n`;
 }
