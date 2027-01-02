@@ -1,17 +1,18 @@
-import { useId } from "react";
-
 export interface FAQItem {
   question: string;
   answer: string;
 }
 
 interface AccordionFAQProps {
+  /**
+   * Unique in the site, not just in the page: Next keeps the previous page in the document,
+   * hidden, and two lists with the same name would close each other's answers.
+   */
+  name: string;
   items: FAQItem[];
 }
 
-export function AccordionFAQ({ items }: AccordionFAQProps) {
-  // Next keeps the previous page in the document, hidden, so each list needs its own group.
-  const name = useId();
+export function AccordionFAQ({ name, items }: AccordionFAQProps) {
   return (
     <div className="space-y-4">
       {items.map((item, index) => (
