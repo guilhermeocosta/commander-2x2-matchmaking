@@ -77,7 +77,7 @@ export async function addPlayerAction(
   let displayName = parsed.data.name;
   const { rosterId } = parsed.data;
   if (rosterId) {
-    const entry = findRosterEntry(await getRoster(), rosterId);
+    const entry = findRosterEntry(getRoster(), rosterId);
     if (!entry) return { error: ROSTER_UNKNOWN };
     // An empty name means "use the roster name".
     displayName ||= entry.name;
@@ -130,7 +130,7 @@ export async function updatePlayerAction(
   const renamed = name !== before.displayName;
   const relinked = rosterId !== before.rosterId;
   if (!renamed && !relinked) return { ok: "Nada mudou." };
-  if (relinked && rosterId && !findRosterEntry(await getRoster(), rosterId)) {
+  if (relinked && rosterId && !findRosterEntry(getRoster(), rosterId)) {
     return { error: ROSTER_UNKNOWN };
   }
 

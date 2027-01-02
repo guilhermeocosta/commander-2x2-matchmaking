@@ -30,6 +30,7 @@ Target: run the 2026-12-12 event (3 rounds) end to end in the app. The Hall da F
 | [P20](P20-events-decks-home.md)  | Events, decks and home                   | review      | P18, P19   | —                             |
 | [P21](P21-hall-da-fama.md)       | Hall da Fama and champions               | review      | P20        | —                             |
 | [P22](P22-seo-analytics-docs.md) | Sitemap, analytics and docs              | review      | P21        | —                             |
+| [P23](P23-switch-ready.md)       | Ready for the switch                     | review      | P22        | —                             |
 
 ## Dependency graph
 

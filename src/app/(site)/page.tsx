@@ -4,8 +4,9 @@ import { BannerDiscord } from "@/components/site/banner-discord";
 import { Carousel } from "@/components/site/carousel";
 import { FeaturedDeckCard } from "@/components/site/featured-deck-card";
 import { PageShell } from "@/components/site/page-shell";
-import { decksData } from "@/data";
-import { pageMetadata, type PageInfo } from "@/lib/site";
+import { decksData, eventsData } from "@/data";
+import { pageMetadata, PLAY_URL, type PageInfo } from "@/lib/site";
+import { getToday } from "@/lib/today";
 
 const info: PageInfo = {
   path: "/",
@@ -22,9 +23,26 @@ const decks = decksData.decks
 
 const FEATURED_DECKS_COUNT = 6;
 
-export default function HomePage() {
+export default async function HomePage() {
+  const today = await getToday();
+  const todaysEvents = eventsData.events.filter((event) => event.date === today);
+
   return (
     <PageShell info={info}>
+      {todaysEvents.map((event) => (
+        <div
+          key={event.title}
+          className="bg-primary text-primary-content px-4 py-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-center"
+        >
+          <p className="font-semibold">
+            Hoje tem evento: {event.title}, às {event.time}
+          </p>
+          <a href={PLAY_URL} className="btn btn-neutral btn-sm">
+            Entrar no evento
+          </a>
+        </div>
+      ))}
+
       <div className="hero bg-base-200">
         <div className="hero-content text-center px-4 py-32">
           <div className="max-w-md">

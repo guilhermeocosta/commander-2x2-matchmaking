@@ -8,12 +8,12 @@ import { AddPlayerForm, PlayerRow, type AdminPlayer } from "./players-admin";
 
 /** The "Jogadores" section of the admin event panel. Rendered only after `requireAdmin()`. */
 export async function PlayersSection({ event }: { event: EventRow }) {
-  const [players, latestRound, roster, origin] = await Promise.all([
+  const [players, latestRound, origin] = await Promise.all([
     listEventPlayers(event.id),
     getLatestPairedRoundNumber(event.id),
-    getRoster(),
     requestOrigin(),
   ]);
+  const roster = getRoster();
   const joinUrl = `${origin}/e/${event.code}`;
   const joinQr = await qrSvg(joinUrl);
   const rosterNames = new Map(roster.map((entry) => [entry.id, entry.name]));

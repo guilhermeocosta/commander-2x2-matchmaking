@@ -25,7 +25,7 @@ const entrySchema = z.object({
 const MAX_ENTRIES = 2000;
 
 // Not capped here: rejecting a long list would drop a whole season. `parseRoster` stops at
-// MAX_ENTRIES, and the download is capped in bytes.
+// MAX_ENTRIES.
 const playersSchema = z.array(z.unknown());
 const fileSchema = z.object({ seasons: z.array(z.unknown()).max(200) });
 const seasonSchema = z.object({ startDate: z.iso.date(), players: playersSchema });

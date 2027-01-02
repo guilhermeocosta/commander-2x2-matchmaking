@@ -57,5 +57,5 @@ Uma página para o dia: Medieval Cards, 14:00, 3 rodadas de 50 minutos. O app é
 2. Final do Hall da Fama no papel.
 3. Em **Exportar**, **Gerar arquivo**. Revisar "Jogadores novos" (nomes digitados que não estão na lista; corrija o vínculo em **Gerenciar** e gere de novo se alguém escolheu o nome errado).
    O arquivo grava os resultados na temporada que cobre a data do evento. Se a tela avisar que o site ainda mostra uma temporada anterior, troque o `currentSeason` antes de abrir o PR.
-4. **Baixar** o `leaderboard.json`, trocar o `src/data/leaderboard.json` no repositório do site e abrir o PR.
+4. **Baixar** o `leaderboard.json`, trocar o `src/data/leaderboard.json` neste repositório (não mais no do site antigo) e abrir o PR. O próximo export parte do arquivo publicado: faça o merge antes do evento seguinte.
 5. Pedir as decklists de quem está em **Decklists para coletar** (2 vitórias ou mais, bye conta).

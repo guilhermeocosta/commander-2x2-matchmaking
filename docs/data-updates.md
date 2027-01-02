@@ -1,7 +1,5 @@
 # Data updates runbook
 
-**Until the domain switches** (see [domain-switch.md](domain-switch.md)), make these changes in the old site repo, not here. This copy is for after the switch.
-
 Most content changes come after a tournament or a banlist announcement. Each recipe below lists the files to touch, the rules the data must follow, and how to check the result. Terms are defined in [CONTEXT.md](../CONTEXT.md).
 
 General rules for every data file in `src/data/`:

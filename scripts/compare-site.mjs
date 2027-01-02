@@ -12,8 +12,8 @@ if (!oldSite || !newSite) {
   process.exit(2);
 }
 
-// Old path → new path, where they differ until the switch.
-const MOVED = { "/": "/inicio" };
+// The one addition to the new site: the "Jogar" button in the header.
+const PLAY_BUTTON = /<a [^>]*href="[^"]*\/jogar"[^>]*>Jogar<\/a>/g;
 const PATHS = [
   "/",
   "/regras",
@@ -85,23 +85,18 @@ function blocks(text) {
 async function load(url) {
   const res = await fetch(url);
   if (!res.ok) throw new Error(`${url}: HTTP ${res.status}`);
-  return read(await res.text());
+  return read((await res.text()).replace(PLAY_BUTTON, ""));
 }
 
 let failed = false;
 for (const path of only.length > 0 ? only : PATHS) {
-  const [before, after] = await Promise.all([
-    load(oldSite + path),
-    load(newSite + (MOVED[path] ?? path)),
-  ]);
+  const [before, after] = await Promise.all([load(oldSite + path), load(newSite + path)]);
   const problems = [];
   for (const part of Object.keys(before)) {
-    // The home page's address and its link in the header change at the switch.
-    const norm = (v) => (part === "links" && v === "/inicio" ? "/" : v);
     // Text is compared as one string, so a missing space shows but a moved line break doesn't.
     const joined = part === "text";
     const a = joined ? words(before[part]) : before[part];
-    const b = joined ? words(after[part]) : after[part].map(norm);
+    const b = joined ? words(after[part]) : after[part];
     const at = a.findIndex((value, i) => value !== b[i]);
     if (at === -1 && a.length === b.length) continue;
     const i = at === -1 ? a.length : at;

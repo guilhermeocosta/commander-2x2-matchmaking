@@ -72,7 +72,7 @@ export async function joinAction(
   let rosterId: string | null = null;
   if (parsed.data.mode === "roster") {
     // The roster is untrusted and may be unavailable: only accept ids it lists right now.
-    const entry = findRosterEntry(await getRoster(), parsed.data.rosterId);
+    const entry = findRosterEntry(getRoster(), parsed.data.rosterId);
     if (!entry) return { error: ROSTER_UNKNOWN };
     displayName = entry.name;
     rosterId = entry.id;

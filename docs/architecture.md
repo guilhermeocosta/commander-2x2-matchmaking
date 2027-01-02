@@ -1,6 +1,6 @@
 # Architecture
 
-A single Next.js app on Vercel with a Postgres database on Neon. It holds two areas: the event app, and the public site, which is moving here from its own Astro repo ([ADR 0005](adr/0005-one-nextjs-codebase.md)). Until the [domain switch](domain-switch.md), the Astro site is still the one people visit. There is no separate API server: the event app's pages are Server Components, mutations are Server Actions, and live views poll one JSON endpoint.
+A single Next.js app on Vercel with a Postgres database on Neon. It holds two areas: the public site, commander2x2.org, and the event app. The site came from its own Astro repo ([ADR 0005](adr/0005-one-nextjs-codebase.md)); [domain-switch.md](domain-switch.md) has what is left of that move. There is no separate API server: the event app's pages are Server Components, mutations are Server Actions, and live views poll one JSON endpoint.
 
 Sections marked **(planned)** describe what later steps build. Update them when a step changes the design.
 
@@ -12,7 +12,7 @@ Sections marked **(planned)** describe what later steps build. Update them when 
 | Styling    | Tailwind v4 + daisyUI 5, `c2x2-dark` for the event app, `c2x2-light` for the public site                                                        |
 | Database   | Neon Postgres via `@neondatabase/serverless`, Drizzle ORM + drizzle-kit                                                                         |
 | Validation | Zod (data-access inputs from P04; every Server Action from P05)                                                                                 |
-| Analytics  | PostHog and Vercel Speed Insights, public site only, off until the domain switch                                                                |
+| Analytics  | PostHog and Vercel Speed Insights, public site only                                                                                             |
 | Tests      | Vitest, for `src/core/`                                                                                                                         |
 | Hosting    | Vercel Hobby; preview deploy per PR                                                                                                             |
 | Domain     | `matchmaking.commander2x2.org` (Cloudflare DNS, CNAME to Vercel, DNS only)                                                                      |
@@ -26,7 +26,7 @@ Sections marked **(planned)** describe what later steps build. Update them when 
 | `DATABASE_URL`            | P01+    | Injected by the Neon integration on Vercel              |
 | `ADMIN_PASSWORD`          | P05+    | The organizer's password for `/admin`                   |
 | `SESSION_SECRET`          | P05+    | Random 32+ chars; signs admin and player cookies (HMAC) |
-| `NEXT_PUBLIC_POSTHOG_KEY` | P22+    | Public. Production only, from the domain switch on      |
+| `NEXT_PUBLIC_POSTHOG_KEY` | P22+    | Public. Production only                                 |
 
 ## Folder layout
 
@@ -51,35 +51,35 @@ src/
 
 ### Event app
 
-| Route                           | Who     | What                                                                |
-| ------------------------------- | ------- | ------------------------------------------------------------------- |
-| `/`                             | anyone  | Enter an event code                                                 |
-| `/e/[code]`                     | player  | Join, then: my seat, timer, report result, standings                |
-| `/e/[code]/entrar`              | player  | Claim a link the admin reissued (token in the URL fragment)         |
-| `/e/[code]/display`             | anyone  | Projector: pairings in large type + timer; standings between rounds |
-| `/api/e/[code]/state`           | clients | JSON snapshot for polling (`no-store`, includes server `now`)       |
-| `/api/e/[code]/standings`       | clients | JSON standings after the last closed round (`no-store`)             |
-| `/admin/login`                  | admin   | Password login                                                      |
-| `/admin`                        | admin   | Event list, create event                                            |
-| `/admin/e/[code]`               | admin   | Control panel: players, rounds, timer, results, standings, export   |
-| `/admin/e/[code]/print/[round]` | admin   | Printable pairings for one round                                    |
+| Route                           | Who     | What                                                                       |
+| ------------------------------- | ------- | -------------------------------------------------------------------------- |
+| `/jogar`                        | anyone  | Enter an event code. On `matchmaking.commander2x2.org`, `/` redirects here |
+| `/e/[code]`                     | player  | Join, then: my seat, timer, report result, standings                       |
+| `/e/[code]/entrar`              | player  | Claim a link the admin reissued (token in the URL fragment)                |
+| `/e/[code]/display`             | anyone  | Projector: pairings in large type + timer; standings between rounds        |
+| `/api/e/[code]/state`           | clients | JSON snapshot for polling (`no-store`, includes server `now`)              |
+| `/api/e/[code]/standings`       | clients | JSON standings after the last closed round (`no-store`)                    |
+| `/admin/login`                  | admin   | Password login                                                             |
+| `/admin`                        | admin   | Event list, create event                                                   |
+| `/admin/e/[code]`               | admin   | Control panel: players, rounds, timer, results, standings, export          |
+| `/admin/e/[code]/print/[round]` | admin   | Printable pairings for one round                                           |
 
 ### Public site
 
 All prerendered, with no database. The JSON files are parsed once in `src/data/index.ts`, so invalid data fails the build. How to edit them: [data-updates.md](data-updates.md).
 
-| Route                    | Source                                                             |
-| ------------------------ | ------------------------------------------------------------------ |
-| `/inicio`                | Home page, `decks.json`. Moves to `/` at the domain switch         |
-| `/regras`                | `src/content/regras/index.md`                                      |
-| `/banlist`               | `banlist.json`                                                     |
-| `/faq`                   | The page file                                                      |
-| `/eventos`               | `events.json`; refreshed hourly, so past events move by themselves |
-| `/decks`                 | `decks.json`                                                       |
-| `/hall-da-fama`          | `leaderboard.json` and `events.json`; refreshed hourly             |
-| `/hall-da-fama/[season]` | `leaderboard.json` and `champions.json`                            |
-| `/campeoes`              | `champions.json`                                                   |
-| `/sitemap.xml`           | `src/app/sitemap.ts`                                               |
+| Route                    | Source                                                                         |
+| ------------------------ | ------------------------------------------------------------------------------ |
+| `/`                      | Home page, `decks.json`; on event days, a link to the event from `events.json` |
+| `/regras`                | `src/content/regras/index.md`                                                  |
+| `/banlist`               | `banlist.json`                                                                 |
+| `/faq`                   | The page file                                                                  |
+| `/eventos`               | `events.json`; refreshed hourly, so past events move by themselves             |
+| `/decks`                 | `decks.json`                                                                   |
+| `/hall-da-fama`          | `leaderboard.json` and `events.json`; refreshed hourly                         |
+| `/hall-da-fama/[season]` | `leaderboard.json` and `champions.json`                                        |
+| `/campeoes`              | `champions.json`                                                               |
+| `/sitemap.xml`           | `src/app/sitemap.ts`                                                           |
 
 ## Data model
 
@@ -133,7 +133,7 @@ Constraints worth knowing:
 - **Admin:** one password from `ADMIN_PASSWORD`; on login, an httpOnly cookie signed with `SESSION_SECRET`. All admin checks go through `isAdmin()`.
 - **Players:** no accounts. Joining sets an httpOnly, Secure, SameSite=Lax cookie `c2x2_p_<CODE>` (one per event) holding 32 random bytes; the database stores only its SHA-256 (`device_token_hash`). `getCurrentPlayer()` in `src/lib/player-session.ts` is the only way to learn who a player is, so players act only on their own seat. A device that already joined an event can't join it again; a roster id joins an event once. An event takes at most 40 players (`MAX_PLAYERS_PER_EVENT`), which stops the public join page from being flooded.
 - **Reissued links:** when a phone dies, the admin generates `/e/CODE/entrar#<token>`, shown as a QR code and a URL. The old device stops working at once. The token sits in the URL fragment, which browsers never send in a request, and the page posts it to a Server Action only when the player taps "Entrar neste aparelho". Claiming swaps it for a fresh token in one statement, so each link works once.
-- **Roster:** fetched server-side from `https://raw.githubusercontent.com/guilhermeocosta/commander-2x2/main/src/data/leaderboard.json` (`src/lib/roster.ts`), validated with Zod, and cached for 1 hour with `"use cache"`. Failures aren't cached, and the roster is then empty: players join by typing a name.
+- **Roster:** every player in `src/data/leaderboard.json`, in any season (`src/lib/roster.ts`). It changes with a deploy. Anyone not on it joins by typing a name.
 - **Audit:** every player change is written to `audit_log` with ids only (no names or tokens): `player_joined`, `player_added`, `player_renamed`, `player_roster_linked`/`_unlinked`, `player_dropped`, `player_drop_undone`, `player_link_reissued`, `player_link_claimed`. Round changes too: `round_generated`, `round_rerolled` (with the new and previous seed), `round_players_swapped`, `round_published`, `table_teams_changed` (with the new and previous teams, result and reporter), `event_finished`. Timer changes: `round_timer_started`, `round_timer_paused`, `round_timer_resumed`, `round_time_added` (admin) and `round_overtime_started` (system), each with the round's status, elapsed and duration. Results: `result_reported` (player), `result_overridden` and `result_player_left` (admin; with the previous outcome and reporter), `round_closed` (with the tables left without a result).
 - **Results:** only a player seated at a table can report it (`reportPermission` in `src/core/report.ts`, the player from the device cookie), while the round is open and until the admin sets it. The write repeats those conditions in its `WHERE`, so a report racing "Encerrar rodada" or an override changes nothing. A 1v1 stores the games and the outcome from `oneVsOneOutcome`. The admin can set any table of any non-draft round, closed ones included; that marks it `overridden` and clears `reported_by`. Closing a round is manual (players can fix a report until then) and unlocks the next round or, after the last, "Encerrar evento".
 - **Changing teams:** on any non-draft round, the admin can re-split a 2v2 table's four players (`src/core/teams.ts`). The table row and its seats are replaced in one `db.batch`, with no result; standings and the export are derived from the seats, so they follow. Because the table gets a new id, and every report, override and team change names the id its screen showed and writes only to that row, one made for the old teams changes nothing.
