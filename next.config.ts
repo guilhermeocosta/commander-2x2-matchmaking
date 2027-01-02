@@ -1,9 +1,12 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+  images: {
+    // Card images on the public site. Keep in sync with ScryfallImageUrl in src/core/site-schema.ts.
+    remotePatterns: [new URL("https://cards.scryfall.io/**")],
+  },
   turbopack: {
     rules: {
       "*.css": {

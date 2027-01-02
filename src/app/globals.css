@@ -1,11 +1,12 @@
 @import "tailwindcss";
+@plugin "@tailwindcss/typography";
 @plugin "daisyui" {
   themes: false;
 }
 
 /*
- * The only theme. The app is dark-only: no light theme, no toggle.
- * Colors follow commander2x2.org's "custom" theme (primary #f3a916 on #0c151d).
+ * The event app: player pages, projector and admin. Dark only, and the default theme.
+ * Colors follow the public site's theme below (primary #f3a916 on #0c151d).
  */
 @plugin "daisyui/theme" {
   name: "c2x2-dark";
@@ -35,8 +36,133 @@
   --color-error-content: #ffffff;
 }
 
+/*
+ * The public site, as it looked on Astro. Set on a wrapper in src/app/(site)/layout.tsx. It goes
+ * away with the UI revamp, which makes everything dark.
+ */
+@plugin "daisyui/theme" {
+  name: "c2x2-light";
+  color-scheme: light;
+
+  --color-base-100: #ffffff;
+  --color-base-200: #f3f4f6;
+  --color-base-300: #e5e7eb;
+  --color-base-content: #0c151d;
+  --color-primary: #f3a916;
+  --color-primary-content: #0c151d;
+  --color-secondary: #64748b;
+  --color-secondary-content: #ffffff;
+  --color-accent: #10b981;
+  --color-accent-content: #ffffff;
+  --color-neutral: #0c151d;
+  --color-neutral-content: #ffffff;
+  --color-info: #3b82f6;
+  --color-info-content: #ffffff;
+  --color-success: #10b981;
+  --color-success-content: #ffffff;
+  --color-warning: #f59e0b;
+  --color-warning-content: #0c151d;
+  --color-error: #ef4444;
+  --color-error-content: #ffffff;
+
+  /* Shape tokens of daisyUI's own light theme, which the Astro site inherited. */
+  --radius-selector: 0.5rem;
+  --radius-field: 0.25rem;
+  --radius-box: 0.5rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 1;
+  --noise: 0;
+}
+
 @theme {
   --font-sans: system-ui, sans-serif;
+}
+
+/* Behind the public site, when the page is scrolled past its ends. */
+html:has(> body > [data-theme="c2x2-light"]) {
+  color-scheme: light;
+  background-color: #ffffff;
+}
+
+/* Public site: long texts, menu and the deck carousel on the home page. */
+@layer components {
+  /* Override prose colors to match DaisyUI theme */
+  .prose {
+    --tw-prose-headings: var(--color-base-content);
+    --tw-prose-body: var(--color-base-content);
+    --tw-prose-bold: var(--color-primary);
+    --tw-prose-links: var(--color-primary);
+    --tw-prose-bullets: var(--color-primary);
+    --tw-prose-counters: var(--color-primary);
+  }
+
+  .prose h1,
+  .prose h2,
+  .prose h3 {
+    color: var(--color-primary);
+  }
+
+  .prose a {
+    text-decoration: none;
+  }
+
+  .prose a:hover {
+    text-decoration: underline;
+  }
+
+  .prose blockquote {
+    border-left-color: var(--color-primary);
+    font-style: normal;
+    background-color: color-mix(in srgb, var(--color-primary) 5%, transparent);
+    padding: 1rem;
+    border-radius: 0.5rem;
+  }
+
+  .prose ul {
+    color: color-mix(in srgb, var(--color-base-content) 90%, transparent);
+  }
+
+  .prose code {
+    background-color: var(--color-base-300);
+    padding: 0.125rem 0.5rem;
+    border-radius: 0.25rem;
+  }
+
+  /* Custom aside styling for alerts */
+  .prose aside {
+    background-color: color-mix(in srgb, var(--color-warning) 10%, transparent);
+    border: 1px solid color-mix(in srgb, var(--color-warning) 20%, transparent);
+    padding: 1rem;
+    border-radius: 0.5rem;
+    margin: 1.5rem 0;
+  }
+
+  /* Override DaisyUI menu hover background */
+  .menu li > a:hover,
+  .menu li > a:focus {
+    background-color: transparent;
+  }
+
+  @keyframes infinite-carousel {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  .animated-carousel {
+    animation: infinite-carousel 30s linear infinite;
+    width: max-content;
+  }
+
+  .animated-carousel:hover,
+  .animated-carousel:focus-within {
+    animation-play-state: paused;
+  }
 }
 
 /*
