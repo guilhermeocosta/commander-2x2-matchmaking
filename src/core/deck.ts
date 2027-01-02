@@ -1,5 +1,5 @@
-import { z } from "astro/zod";
-import { HttpsUrl, IsoDate, ScryfallImageUrl, uniqueBy } from "./common";
+import { z } from "zod";
+import { HttpsUrl, IsoDate, ScryfallImageUrl, uniqueBy } from "./site-schema.ts";
 
 export const ColorsSchema = z.enum(["W", "U", "B", "R", "G", "C"]);
 

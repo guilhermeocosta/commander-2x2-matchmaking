@@ -1,4 +1,4 @@
-import { z } from "astro/zod";
+import { z } from "zod";
 
 /** A calendar date as `YYYY-MM-DD` (rejects impossible dates like 2026-02-30). */
 export const IsoDate = z.iso.date();
@@ -21,10 +21,10 @@ function httpsUrlOn(host: string, message: string) {
   });
 }
 
-/** Card image URL. Must be on the only remote host allowed by `image.domains`. */
+/** Card image URL. Must be on the only remote host allowed by `images.remotePatterns`. */
 export const ScryfallImageUrl = httpsUrlOn(
   "cards.scryfall.io",
-  "Image must be an https://cards.scryfall.io URL (see image.domains in astro.config.mjs)"
+  "Image must be an https://cards.scryfall.io URL (see images.remotePatterns in next.config.ts)"
 );
 
 /** Card page link. Banlist entries point at the card on Scryfall. */

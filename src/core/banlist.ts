@@ -1,5 +1,5 @@
-import { z } from "astro/zod";
-import { HttpsUrl, IsoDate, ScryfallCardUrl, uniqueBy } from "./common";
+import { z } from "zod";
+import { HttpsUrl, IsoDate, ScryfallCardUrl, uniqueBy } from "./site-schema.ts";
 
 export const BanStatusSchema = z.enum(["banned", "banned-as-commander"]);
 

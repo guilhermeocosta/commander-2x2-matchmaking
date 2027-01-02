@@ -1,5 +1,5 @@
-import { z } from "astro/zod";
-import { IsoDate, uniqueBy } from "./common";
+import { z } from "zod";
+import { IsoDate, uniqueBy } from "./site-schema.ts";
 
 export const FinalistSchema = z.object({
   name: z.string(),

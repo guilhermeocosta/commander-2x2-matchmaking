@@ -1,5 +1,5 @@
-import { z } from "astro/zod";
-import { ClockTime, IsoDate } from "./common";
+import { z } from "zod";
+import { ClockTime, IsoDate } from "./site-schema.ts";
 
 export const EventSchema = z.object({
   title: z.string(),

@@ -1,5 +1,5 @@
-import { z } from "astro/zod";
-import { HttpsUrl, IsoDate, uniqueBy } from "./common";
+import { z } from "zod";
+import { HttpsUrl, IsoDate, uniqueBy } from "./site-schema.ts";
 
 export const PlayerStatsSchema = z.object({
   eventsAttended: z.number().int().min(0),
