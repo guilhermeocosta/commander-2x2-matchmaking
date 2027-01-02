@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { ZodError } from "zod";
 
 import {
-  applyEventToLeaderboard as applyToAnyFormat,
+  applyEventToLeaderboard,
   decklistsToCollect,
   eventResults,
   formatLeaderboard,
@@ -10,44 +10,52 @@ import {
   NoSeasonError,
   type EventResult,
   type ExportPlayer,
-  type SeasonalLeaderboard,
-  type YearlyLeaderboard,
 } from "./export.ts";
+import type { LeaderboardData, Player } from "./leaderboard.ts";
 import { bye, oneVsOne, twoVsTwo } from "./test-helpers.ts";
 import type { RoundRecord } from "./types.ts";
 
-/** The export of a yearly file, typed as one. */
-function applyEventToLeaderboard(...args: Parameters<typeof applyToAnyFormat>) {
-  const result = applyToAnyFormat(...args);
-  return { ...result, leaderboard: result.leaderboard as YearlyLeaderboard };
-}
+const season = (id: string, startDate: string, endDate: string, players: Player[]) => ({
+  id,
+  name: `Temporada ${id}`,
+  startDate,
+  endDate,
+  players,
+});
 
-function input(): YearlyLeaderboard {
-  return {
-    updatedAt: "2026-10-18",
-    year: 2026,
-    players: [
-      {
-        id: "arthur",
-        name: "Arthur Castro",
-        avatar: null,
-        stats: { eventsAttended: 5, wins: 13, draws: 0, losses: 2 },
-      },
-      {
-        id: "jose-coutinho",
-        name: "José Coutinho",
-        avatar: "https://example.com/jose.png",
-        stats: { eventsAttended: 2, wins: 3, draws: 1, losses: 2 },
-        tiebreakRoll: 4,
-      },
-      {
-        id: "ana-lima",
-        name: "Ana Lima",
-        avatar: null,
-        stats: { eventsAttended: 1, wins: 0, draws: 0, losses: 3 },
-      },
-    ],
-  };
+const players2026 = (): Player[] => [
+  {
+    id: "arthur",
+    name: "Arthur Castro",
+    avatar: null,
+    stats: { eventsAttended: 5, wins: 13, draws: 0, losses: 2 },
+  },
+  {
+    id: "jose-coutinho",
+    name: "José Coutinho",
+    avatar: "https://example.com/jose.png",
+    stats: { eventsAttended: 2, wins: 3, draws: 1, losses: 2 },
+    tiebreakRoll: 4,
+  },
+  {
+    id: "ana-lima",
+    name: "Ana Lima",
+    avatar: null,
+    stats: { eventsAttended: 1, wins: 0, draws: 0, losses: 3 },
+  },
+];
+
+/** A file with 2026 as its only season. */
+const input = (): LeaderboardData => ({
+  updatedAt: "2026-10-18",
+  currentSeason: "2026",
+  seasons: [season("2026", "2026-01-01", "2026-12-31", players2026())],
+});
+
+/** The export, with the players of the file's first season at hand. */
+function apply(...args: Parameters<typeof applyEventToLeaderboard>) {
+  const result = applyEventToLeaderboard(...args);
+  return { ...result, players: result.leaderboard.seasons[0].players };
 }
 
 const line = (
@@ -60,16 +68,15 @@ const line = (
 
 describe("applyEventToLeaderboard", () => {
   it("adds attendance and W/D/L to an existing player, keeping tiebreakRoll and order", () => {
-    const { leaderboard, newPlayers } = applyEventToLeaderboard(
+    const { leaderboard, players, newPlayers } = apply(
       input(),
       [line("jose-coutinho", "Zé", 2, 1, 0)],
       "2026-12-12"
     );
     expect(newPlayers).toEqual([]);
     expect(leaderboard.updatedAt).toBe("2026-12-12");
-    expect(leaderboard.year).toBe(2026);
-    expect(leaderboard.players.map((p) => p.id)).toEqual(["arthur", "jose-coutinho", "ana-lima"]);
-    expect(leaderboard.players[1]).toEqual({
+    expect(players.map((p) => p.id)).toEqual(["arthur", "jose-coutinho", "ana-lima"]);
+    expect(players[1]).toEqual({
       id: "jose-coutinho",
       name: "José Coutinho", // the site's name wins over the display name
       avatar: "https://example.com/jose.png",
@@ -79,7 +86,7 @@ describe("applyEventToLeaderboard", () => {
   });
 
   it("appends a new player with a kebab-case id and no avatar", () => {
-    const { leaderboard, newPlayers } = applyEventToLeaderboard(
+    const { players, newPlayers } = apply(
       input(),
       [line(null, "Cláudio  Bonfim", 1, 0, 2)],
       "2026-12-12"
@@ -87,7 +94,7 @@ describe("applyEventToLeaderboard", () => {
     expect(newPlayers).toEqual([
       { id: "claudio-bonfim", name: "Cláudio  Bonfim", reason: "unmatched" },
     ]);
-    expect(leaderboard.players.at(-1)).toEqual({
+    expect(players.at(-1)).toEqual({
       id: "claudio-bonfim",
       name: "Cláudio  Bonfim",
       avatar: null,
@@ -96,7 +103,7 @@ describe("applyEventToLeaderboard", () => {
   });
 
   it("makes new ids unique against the file and each other", () => {
-    const { newPlayers } = applyEventToLeaderboard(
+    const { newPlayers } = apply(
       input(),
       [
         line(null, "Ana Lima", 0, 0, 3),
@@ -109,7 +116,7 @@ describe("applyEventToLeaderboard", () => {
   });
 
   it("treats a roster id missing from the file as a new player keeping that id", () => {
-    const { leaderboard, newPlayers } = applyEventToLeaderboard(
+    const { players, newPlayers } = apply(
       input(),
       [line("pedro-nicola", "Pedro Nicola", 1, 1, 1)],
       "2026-12-12"
@@ -117,76 +124,58 @@ describe("applyEventToLeaderboard", () => {
     expect(newPlayers).toEqual([
       { id: "pedro-nicola", name: "Pedro Nicola", reason: "missing-roster-id" },
     ]);
-    expect(leaderboard.players).toHaveLength(4);
+    expect(players).toHaveLength(4);
   });
 
   it("leaves untouched players byte-identical", () => {
     const before = input();
-    const { leaderboard } = applyEventToLeaderboard(
-      before,
-      [line("arthur", "Arthur", 3, 0, 0)],
-      "2026-12-12"
-    );
-    expect(leaderboard.players[1]).toBe(before.players[1]);
-    expect(leaderboard.players[2]).toBe(before.players[2]);
-    expect(JSON.stringify(leaderboard.players.slice(1))).toBe(
-      JSON.stringify(input().players.slice(1))
-    );
+    const { players } = apply(before, [line("arthur", "Arthur", 3, 0, 0)], "2026-12-12");
+    expect(players[1]).toBe(before.seasons[0].players[1]);
+    expect(players[2]).toBe(before.seasons[0].players[2]);
+    expect(JSON.stringify(players.slice(1))).toBe(JSON.stringify(players2026().slice(1)));
   });
 
   it("keeps the input's key order, even when it differs from the schema's", () => {
-    const raw = {
-      year: 2026,
-      updatedAt: "2026-10-18",
-      players: [
-        {
-          stats: { wins: 1, losses: 0, draws: 0, eventsAttended: 1 },
-          id: "a",
-          tiebreakRoll: 2,
-          name: "A",
-          avatar: null,
-        },
-      ],
+    const player = {
+      stats: { wins: 1, losses: 0, draws: 0, eventsAttended: 1 },
+      id: "a",
+      tiebreakRoll: 2,
+      name: "A",
+      avatar: null,
     };
-    const before = JSON.stringify(raw.players[0]);
-    const { leaderboard } = applyEventToLeaderboard(raw, [], "2026-12-12");
-    expect(Object.keys(leaderboard)).toEqual(["year", "updatedAt", "players"]);
-    expect(JSON.stringify(leaderboard.players[0])).toBe(before);
+    const raw = {
+      seasons: [season("2026", "2026-01-01", "2026-12-31", [player])],
+      currentSeason: "2026",
+      updatedAt: "2026-10-18",
+    };
+    const before = JSON.stringify(player);
+    const { leaderboard, players } = apply(raw, [], "2026-12-12");
+    expect(Object.keys(leaderboard)).toEqual(["seasons", "currentSeason", "updatedAt"]);
+    expect(JSON.stringify(players[0])).toBe(before);
   });
 
   it("rejects a file that doesn't match the site's schema", () => {
-    expect(() => applyEventToLeaderboard({ seasons: [] }, [], "2026-12-12")).toThrow(ZodError);
-    const extra = { ...input(), currentSeason: "2026" };
-    expect(() => applyEventToLeaderboard(extra, [], "2026-12-12")).toThrow(ZodError);
-    expect(() => applyEventToLeaderboard(input(), [], "12/12/2026")).toThrow(ZodError);
+    expect(() => apply({ seasons: [] }, [], "2026-12-12")).toThrow(ZodError);
+    const extra = { ...input(), year: 2026 };
+    expect(() => apply(extra, [], "2026-12-12")).toThrow(ZodError);
+    expect(() => apply(input(), [], "12/12/2026")).toThrow(ZodError);
   });
 
-  it("refuses an event dated outside the file's year", () => {
-    expect(() => applyEventToLeaderboard(input(), [], "2027-01-16")).toThrow(NoSeasonError);
-    expect(() => applyEventToLeaderboard(input(), [], "2025-12-13")).toThrow(NoSeasonError);
+  it("refuses an event dated outside the file's seasons", () => {
+    expect(() => apply(input(), [], "2027-01-16")).toThrow(NoSeasonError);
+    expect(() => apply(input(), [], "2025-12-13")).toThrow(NoSeasonError);
   });
 
   it("rejects two results with the same roster id", () => {
     expect(() =>
-      applyEventToLeaderboard(
-        input(),
-        [line("arthur", "A", 1, 0, 0), line("arthur", "B", 1, 0, 0)],
-        "2026-12-12"
-      )
+      apply(input(), [line("arthur", "A", 1, 0, 0), line("arthur", "B", 1, 0, 0)], "2026-12-12")
     ).toThrow(/roster id/);
   });
 });
 
 describe("applyEventToLeaderboard with seasons", () => {
-  const season = (
-    id: string,
-    startDate: string,
-    endDate: string,
-    players: YearlyLeaderboard["players"]
-  ) => ({ id, name: `Temporada ${id}`, startDate, endDate, players });
-
-  /** 2026 (yearly), the first semester of 2027 (empty) and the second. */
-  function seasons(): SeasonalLeaderboard {
+  /** 2026 (annual), the first semester of 2027 (empty) and the second. */
+  function seasons(): LeaderboardData {
     return {
       updatedAt: "2026-12-05",
       currentSeason: "2027-1",
@@ -196,16 +185,11 @@ describe("applyEventToLeaderboard with seasons", () => {
           goalEvents: 4,
           potPerEntry: 5,
         },
-        season("2026", "2026-01-01", "2026-12-31", input().players),
+        season("2026", "2026-01-01", "2026-12-31", players2026()),
         season("2027-2", "2027-07-01", "2027-12-31", []),
       ],
     };
   }
-
-  const apply = (file: unknown, results: EventResult[], date: string) => {
-    const result = applyToAnyFormat(file, results, date);
-    return { ...result, leaderboard: result.leaderboard as SeasonalLeaderboard };
-  };
 
   it("writes into the season covering the date and leaves the others alone", () => {
     const before = seasons();
@@ -251,7 +235,7 @@ describe("applyEventToLeaderboard with seasons", () => {
 
   it("takes the latest name of a player ranked in several seasons", () => {
     const file = seasons();
-    file.seasons[0].players = [{ ...input().players[0], name: "Arthur C." }];
+    file.seasons[0].players = [{ ...players2026()[0], name: "Arthur C." }];
     const { leaderboard } = apply(file, [line("arthur", "A", 1, 0, 0)], "2027-07-10");
     expect(leaderboard.seasons[2].players[0].name).toBe("Arthur C.");
   });
@@ -364,21 +348,21 @@ describe("eventResults", () => {
   });
 
   it("feeds the leaderboard: +1 attendance for everyone who attended", () => {
-    const { leaderboard, newPlayers } = applyEventToLeaderboard(input(), results, "2026-12-12");
-    expect(leaderboard.players[0].stats).toEqual({
+    const { players: ranked, newPlayers } = apply(input(), results, "2026-12-12");
+    expect(ranked[0].stats).toEqual({
       eventsAttended: 6,
       wins: 15,
       draws: 1,
       losses: 2,
     });
-    expect(leaderboard.players[2].stats).toEqual({
+    expect(ranked[2].stats).toEqual({
       eventsAttended: 2,
       wins: 0,
       draws: 1,
       losses: 5,
     });
     expect(newPlayers.map((n) => n.id)).toEqual(["b", "d", "e", "f", "l"]);
-    expect(leaderboard.players[1]).toEqual(input().players[1]);
+    expect(ranked[1]).toEqual(players2026()[1]);
   });
 
   it("lists decklists to collect: 2 or more wins, byes included", () => {

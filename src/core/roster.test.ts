@@ -2,16 +2,16 @@ import { describe, expect, it } from "vitest";
 
 import { filterRoster, parseRoster, searchKey } from "./roster";
 
+/** A file with one season. */
+const withPlayers = (players: unknown) => ({ seasons: [{ startDate: "2027-01-01", players }] });
+
 describe("parseRoster", () => {
   it("keeps id and name, sorted by name", () => {
-    const json = {
-      year: 2026,
-      players: [
-        { id: "zeca", name: "Zeca", stats: { wins: 1 } },
-        { id: "claudio-bonfim", name: "Cláudio Bonfim", avatar: null },
-        { id: "arthur", name: " Arthur Castro " },
-      ],
-    };
+    const json = withPlayers([
+      { id: "zeca", name: "Zeca", stats: { wins: 1 } },
+      { id: "claudio-bonfim", name: "Cláudio Bonfim", avatar: null },
+      { id: "arthur", name: " Arthur Castro " },
+    ]);
     expect(parseRoster(json)).toEqual([
       { id: "arthur", name: "Arthur Castro" },
       { id: "claudio-bonfim", name: "Cláudio Bonfim" },
@@ -20,24 +20,22 @@ describe("parseRoster", () => {
   });
 
   it("skips invalid entries and duplicate ids", () => {
-    const json = {
-      players: [
-        { id: "ok", name: "Ok" },
-        { id: "Not Kebab", name: "Bad id" },
-        { id: "no-name", name: "" },
-        { id: "too-long", name: "x".repeat(61) },
-        { id: "ok", name: "Duplicate" },
-        null,
-        "string",
-      ],
-    };
+    const json = withPlayers([
+      { id: "ok", name: "Ok" },
+      { id: "Not Kebab", name: "Bad id" },
+      { id: "no-name", name: "" },
+      { id: "too-long", name: "x".repeat(61) },
+      { id: "ok", name: "Duplicate" },
+      null,
+      "string",
+    ]);
     expect(parseRoster(json)).toEqual([{ id: "ok", name: "Ok" }]);
   });
 
   it("returns an empty roster for anything that isn't a leaderboard", () => {
     expect(parseRoster(null)).toEqual([]);
     expect(parseRoster("<html>")).toEqual([]);
-    expect(parseRoster({ players: "nope" })).toEqual([]);
+    expect(parseRoster(withPlayers("nope"))).toEqual([]);
     expect(parseRoster([])).toEqual([]);
   });
 });
@@ -79,8 +77,7 @@ describe("parseRoster with seasons", () => {
 
   it("cuts a season that is longer than the cap instead of dropping it", () => {
     const players = Array.from({ length: 2001 }, (_, i) => ({ id: `p-${i}`, name: "P" }));
-    expect(parseRoster({ seasons: [{ startDate: "2027-01-01", players }] })).toHaveLength(2000);
-    expect(parseRoster({ players })).toHaveLength(2000);
+    expect(parseRoster(withPlayers(players))).toHaveLength(2000);
   });
 
   it("skips invalid seasons", () => {
