@@ -193,7 +193,7 @@ describe("applyEventToLeaderboard with seasons", () => {
       seasons: [
         {
           ...season("2027-1", "2027-01-01", "2027-06-30", []),
-          goalPoints: 35,
+          goalEvents: 4,
           potPerEntry: 5,
         },
         season("2026", "2026-01-01", "2026-12-31", input().players),
@@ -213,7 +213,7 @@ describe("applyEventToLeaderboard with seasons", () => {
     expect(season).toEqual({ name: "Temporada 2027-1", aheadOfSite: false });
     expect(leaderboard.updatedAt).toBe("2027-01-16");
     expect(leaderboard.currentSeason).toBe("2027-1");
-    expect(leaderboard.seasons[0]).toMatchObject({ goalPoints: 35, potPerEntry: 5 });
+    expect(leaderboard.seasons[0]).toMatchObject({ goalEvents: 4, potPerEntry: 5 });
     expect(leaderboard.seasons[0].players).toHaveLength(1);
     expect(leaderboard.seasons[1]).toBe(before.seasons[1]);
     expect(leaderboard.seasons[2]).toBe(before.seasons[2]);
