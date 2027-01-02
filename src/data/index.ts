@@ -6,11 +6,11 @@ import rawChampions from "./champions.json";
 import rawDecks from "./decks.json";
 import rawEvents from "./events.json";
 import rawLeaderboard from "./leaderboard.json";
-import { BanlistDataSchema } from "../schemas/banlist";
-import { ChampionsDataSchema } from "../schemas/champions";
-import { DecksDataSchema } from "../schemas/deck";
-import { EventsDataSchema } from "../schemas/event";
-import { getCurrentSeason, LeaderboardDataSchema } from "../schemas/leaderboard";
+import { BanlistDataSchema } from "@/core/banlist";
+import { ChampionsDataSchema } from "@/core/champions";
+import { DecksDataSchema } from "@/core/deck";
+import { EventsDataSchema } from "@/core/calendar";
+import { getCurrentSeason, LeaderboardDataSchema } from "@/core/leaderboard";
 
 export const banlistData = BanlistDataSchema.parse(rawBanlist);
 export const championsData = ChampionsDataSchema.parse(rawChampions);
