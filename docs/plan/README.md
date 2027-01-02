@@ -24,6 +24,7 @@ Target: run the 2026-12-12 event (3 rounds) end to end in the app. The Hall da F
 | [P13](P13-grouped-teams.md) | Teams shown together                     | review      | P09        | —                             |
 | [P14](P14-change-teams.md)  | Change a table's teams                   | review      | P09        | —                             |
 | [P15](P15-login-limit.md)   | Admin login limit                        | review      | P05        | —                             |
+| [P16](P16-import-site.md)   | Import the site's data                   | review      | —          | —                             |
 
 ## Dependency graph
 
