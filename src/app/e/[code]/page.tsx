@@ -37,7 +37,8 @@ export default async function EventPage({ params }: PageProps<"/e/[code]">) {
   } else if (!canStillPlay(latestRound, event.rounds)) {
     body = <Notice>Todas as rodadas já foram pareadas; não dá mais para entrar.</Notice>;
   } else {
-    const [roster, players] = await Promise.all([getRoster(), listEventPlayers(event.id)]);
+    const roster = getRoster();
+    const players = await listEventPlayers(event.id);
     const taken = new Set(players.map((p) => p.rosterId).filter((id) => id !== null));
     body = isEventFull(players.length) ? (
       <Notice>{EVENT_FULL} Fale com a organização.</Notice>
@@ -61,7 +62,7 @@ export default async function EventPage({ params }: PageProps<"/e/[code]">) {
 
   return (
     <main className="mx-auto flex w-full max-w-xl flex-1 flex-col gap-6 px-4 py-6">
-      <Link href="/" className="link link-hover text-sm text-base-content/70">
+      <Link href="/jogar" className="link link-hover text-sm text-base-content/70">
         ← Início
       </Link>
       <header className="flex flex-col gap-1">

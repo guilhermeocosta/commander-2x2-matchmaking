@@ -46,7 +46,7 @@ function ExportResult({ data }: { data: ExportData }) {
   return (
     <div className="flex flex-col gap-4">
       <p className="text-sm text-base-content/70">
-        Arquivo do site de {formatDate(data.sourceUpdatedAt)}: {data.updatedCount}{" "}
+        Ranking de {formatDate(data.sourceUpdatedAt)}: {data.updatedCount}{" "}
         {data.updatedCount === 1 ? "jogador atualizado" : "jogadores atualizados"},{" "}
         {data.newPlayers.length} {data.newPlayers.length === 1 ? "novo" : "novos"}.
       </p>
@@ -120,14 +120,14 @@ function ExportResult({ data }: { data: ExportData }) {
           spellCheck={false}
         />
         <p className="text-xs text-base-content/60">
-          Substitua src/data/leaderboard.json no repositório do site e abra um PR.
+          Substitua src/data/leaderboard.json no repositório e abra um PR.
         </p>
       </div>
     </div>
   );
 }
 
-/** "Gerar arquivo" fetches the site's current file and shows the updated one. */
+/** "Gerar arquivo" shows the season ranking with this event added. */
 export function ExportAdmin({ code }: { code: string }) {
   const [state, action, pending] = useActionState(exportLeaderboardAction, initialState);
   return (

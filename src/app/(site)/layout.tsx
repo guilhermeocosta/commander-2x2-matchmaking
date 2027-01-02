@@ -4,7 +4,6 @@ import { Analytics } from "@/components/site/analytics";
 import { Footer } from "@/components/site/footer";
 import { Header } from "@/components/site/header";
 import { TopBanner } from "@/components/site/top-banner";
-import { SITE_IS_LIVE } from "@/lib/site";
 
 export const viewport: Viewport = { colorScheme: "light", themeColor: "#f3f4f6" };
 
@@ -19,7 +18,7 @@ export default function SiteLayout({ children }: LayoutProps<"/">) {
       <Header />
       {children}
       <Footer />
-      {SITE_IS_LIVE && <Analytics />}
+      <Analytics />
     </div>
   );
 }

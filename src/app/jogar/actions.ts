@@ -8,7 +8,7 @@ export interface CodeFormState {
   error?: string;
 }
 
-/** Home page: goes to `/e/CODE` when the event exists. */
+/** Goes to `/e/CODE` when the event exists. */
 export async function goToEventAction(
   _prev: CodeFormState,
   formData: FormData

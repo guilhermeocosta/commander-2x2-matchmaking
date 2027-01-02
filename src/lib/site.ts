@@ -4,13 +4,11 @@ import type { Metadata } from "next";
 export const SITE_URL = "https://www.commander2x2.org";
 
 /**
- * False until the domain points here (phase 3 of the unification plan). Until then the Astro site
- * is the official one: these pages stay out of search engines and point to it as canonical.
+ * Where the public site sends players. A phone is recognized by a cookie that belongs to one
+ * address, so the whole event has to stay on the one in the QR code. Becomes `/jogar` once
+ * matchmaking.commander2x2.org redirects to the public address.
  */
-export const SITE_IS_LIVE: boolean = false;
-
-/** `/` is still the event code form; the site's home page takes it over at the switch. */
-export const HOME_PATH = SITE_IS_LIVE ? "/" : "/inicio";
+export const PLAY_URL = "https://matchmaking.commander2x2.org/jogar";
 
 const SITE_NAME = "Commander 2x2";
 const AUTHOR = "Guilherme de Oliveira Costa";
@@ -55,7 +53,6 @@ export function pageMetadata({ path, title, description, keywords }: PageInfo): 
       site: "@commander2x2",
       images: [image],
     },
-    ...(SITE_IS_LIVE ? {} : { robots: { index: false, follow: false } }),
   };
 }
 
