@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
-import { HOME_PATH } from "@/lib/site";
+import { PLAY_URL } from "@/lib/site";
 
 import { Navigation } from "./navigation";
 
@@ -59,7 +59,7 @@ export function Header() {
       <div className="drawer-content">
         <header className="navbar bg-base-200 shadow-lg relative z-50">
           <div className="navbar-start">
-            <Link href={HOME_PATH} className="lg:mx-4">
+            <Link href="/" className="lg:mx-4">
               <Image
                 src="/logo.svg"
                 alt="Commander 2x2"
@@ -75,7 +75,10 @@ export function Header() {
             <Navigation listClass="menu menu-horizontal px-1" itemClass="hover:text-primary" />
           </div>
 
-          <div className="navbar-end">
+          <div className="navbar-end gap-2">
+            <a href={PLAY_URL} className="btn btn-primary btn-sm lg:btn-md lg:mx-4">
+              Jogar
+            </a>
             {/* A real <button> (not a <label>) so the menu opens from the keyboard. */}
             <button
               ref={toggle}

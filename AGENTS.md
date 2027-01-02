@@ -4,9 +4,12 @@ Guidance for coding agents (and humans) working in this repository. Keep it shor
 
 ## What this is
 
-The matchmaker for **Commander 2x2**, a two-versus-two Magic: The Gathering Commander format played in São Paulo. It runs events: players join from their phones, the app pairs Swiss rounds, runs the round timer, collects results and computes standings. This repo is **Phase 0**, a proof of concept for the 2026-12-12 event. Read [README.md](README.md) for the goals.
+The website of **Commander 2x2**, a two-versus-two Magic: The Gathering Commander format played in São Paulo, in two areas:
 
-It is also taking over the community site, commander2x2.org ([ADR 0005](docs/adr/0005-one-nextjs-codebase.md)). Until the [domain switch](docs/domain-switch.md), site content is edited only in the old repo.
+- **Public site** (commander2x2.org): rules, banlist, event calendar, decklists, the season ranking and its champions. Static pages from files in this repo.
+- **Event app**: players join from their phones, the app pairs Swiss rounds, runs the round timer, collects results and computes standings. Uses a Postgres database.
+
+Read [README.md](README.md) for the goals. The site moved here from its own Astro repo in January 2027 ([ADR 0005](docs/adr/0005-one-nextjs-codebase.md)); [docs/domain-switch.md](docs/domain-switch.md) has what is left of that move. Never merge on an event day, except to fix a broken event: every merge redeploys the live app.
 
 ## Before you write code
 

@@ -1,6 +1,6 @@
 # Ensaio do evento (P11)
 
-Roteiro para simular um evento completo de 3 rodadas **em produção** (`https://matchmaking.commander2x2.org`), com 11 participantes, antes de 12/12. Dura cerca de 1h30. Anote tudo o que quebrar ou confundir (tela, horário, o que você esperava) e mande para o agente no fim.
+Roteiro para simular um evento completo de 3 rodadas **em produção** (`https://matchmaking.commander2x2.org`), com 11 participantes, antes do evento (em 2027, até 10/01). Dura cerca de 1h30. Anote tudo o que quebrar ou confundir (tela, horário, o que você esperava) e mande para o agente no fim.
 
 ## Antes de começar
 
@@ -20,7 +20,7 @@ Com 11 jogadores (11 mod 4 = 3) a rodada 1 tem **duas mesas 2v2, uma mesa 1v1 e 
 
 ## 2. Inscrições (11 participantes)
 
-1. Em **Jogadores**, mostre o QR code. Cada participante escaneia (ou abre `matchmaking.commander2x2.org`, digita o código e toca em **Entrar**).
+1. Em **Jogadores**, mostre o QR code. Cada participante escaneia (ou abre `matchmaking.commander2x2.org`, ou toca em **Jogar** em `www.commander2x2.org`, digita o código e toca em **Entrar**).
 2. Pelo menos **3 participantes escolhem o nome na lista da temporada** (**Buscar seu nome**, depois **Entrar como …**).
 3. Pelo menos **3 digitam um nome novo** (**Entrar com este nome**).
 4. Confira:

@@ -4,8 +4,9 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import { useEffect } from "react";
 
 /**
- * Visit statistics for the public site. Keep it out of `/admin` and `/e`: it records what people
- * click, and those pages hold the admin's session and the players' names.
+ * Visit statistics for the public site. Keep it out of the event app: it records what people
+ * click, and those pages hold the admin's session and the players' names. Links from here to the
+ * event app, and back, have to be plain `<a>` tags, which reload the page and so stop it.
  */
 export function Analytics() {
   useEffect(() => {

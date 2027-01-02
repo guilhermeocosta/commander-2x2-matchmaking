@@ -11,6 +11,15 @@ const nextConfig: NextConfig = {
     // `pnpm dev` loads the images directly. Vercel's own image service isn't affected.
     unoptimized: process.env.NODE_ENV === "development",
   },
+  // Players know this address as the place to type the event code, which was its home page.
+  redirects: async () => [
+    {
+      source: "/",
+      has: [{ type: "host", value: "matchmaking.commander2x2.org" }],
+      destination: "/jogar",
+      permanent: false,
+    },
+  ],
   turbopack: {
     rules: {
       "*.css": {

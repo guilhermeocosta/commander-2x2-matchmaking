@@ -70,7 +70,7 @@ Banlist data lives in `src/data/banlist.json` and is rendered by `src/app/(site)
 
 ## Ranking (Hall da Fama)
 
-Ranking data lives in `src/data/leaderboard.json`, one entry per season. The event app reads it for the list of players (`rosterId` is the player's `id`) and exports an updated copy after the event; until the domain switches, both use the copy in the old site repo. The logic is in [`src/core/leaderboard.ts`](src/core/leaderboard.ts). Why seasons are stored this way: [ADR 0004](docs/adr/0004-semester-seasons-for-the-hall-da-fama.md).
+Ranking data lives in `src/data/leaderboard.json`, one entry per season. The event app reads it for the list of players (`rosterId` is the player's `id`) and exports an updated copy after the event. The logic is in [`src/core/leaderboard.ts`](src/core/leaderboard.ts). Why seasons are stored this way: [ADR 0004](docs/adr/0004-semester-seasons-for-the-hall-da-fama.md).
 
 | Term (pt-BR)               | English            | In code                                       | Meaning                                                                                                                                                                                                                                                                 |
 | -------------------------- | ------------------ | --------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
