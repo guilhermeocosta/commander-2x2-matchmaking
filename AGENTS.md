@@ -6,6 +6,8 @@ Guidance for coding agents (and humans) working in this repository. Keep it shor
 
 The matchmaker for **Commander 2x2**, a two-versus-two Magic: The Gathering Commander format played in São Paulo. It runs events: players join from their phones, the app pairs Swiss rounds, runs the round timer, collects results and computes standings. This repo is **Phase 0**, a proof of concept for the 2026-12-12 event. Read [README.md](README.md) for the goals.
 
+It is also taking over the community site, commander2x2.org ([ADR 0005](docs/adr/0005-one-nextjs-codebase.md)). Until the [domain switch](docs/domain-switch.md), site content is edited only in the old repo.
+
 ## Before you write code
 
 1. Open [docs/plan/README.md](docs/plan/README.md). Work happens in **steps** (`P00`–`P11`) with a status table and a state machine. Follow its rules to pick, start, finish or redo a step.
@@ -37,7 +39,7 @@ CI runs two workflows on every PR: `ci.yml` (typecheck, lint, format check, mark
 - **Styling:** daisyUI component classes (`card`, `btn`, `badge`, `table`) and Tailwind utilities. Theme colors are tokens; don't hardcode hex values in components.
 - **Domain logic** (pairing, standings, results, export) lives in `src/core/` as pure TypeScript with **no imports from Next, React or the database**, and has Vitest tests next to it (`*.test.ts`).
 - **Public site:** pages live in `src/app/(site)/` and their components in `src/components/site/`. Each page describes itself in a `PageInfo` (`src/lib/site.ts`), which gives it its title, canonical URL, sharing cards and structured data. They must stay static: no cookies, no database.
-- **Site data** comes from `src/data` (`import { decksData } from "@/data"`), never from the JSON files directly, so it is always validated.
+- **Site data** comes from `src/data` (`import { decksData } from "@/data"`), never from the JSON files directly, so it is always validated. Recipes for each change: [docs/data-updates.md](docs/data-updates.md).
 - **Formatting:** Prettier with double quotes, semicolons, width 100, `es5` trailing commas. Don't hand-format; run `pnpm format`.
 - **Dependencies:** add one only when a step calls for it or there is a clear reason; note it in the step's Log. Follow the dependency rules under **Security**.
 - **Commits and PRs:** Conventional Commits. One branch and one PR per step: branch `step/PNN-<slug>`, PR title `feat(pNN): <summary>` (or `chore(pNN)` / `docs(pNN)`). PRs are squash-merged.

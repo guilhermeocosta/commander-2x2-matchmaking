@@ -1,6 +1,6 @@
 # Architecture
 
-Phase 0 is a single Next.js app on Vercel with a Postgres database on Neon. There is no separate API server: pages are Server Components, mutations are Server Actions, and live views poll one JSON endpoint.
+A single Next.js app on Vercel with a Postgres database on Neon. It holds two areas: the event app, and the public site, which is moving here from its own Astro repo ([ADR 0005](adr/0005-one-nextjs-codebase.md)). Until the [domain switch](domain-switch.md), the Astro site is still the one people visit. There is no separate API server: the event app's pages are Server Components, mutations are Server Actions, and live views poll one JSON endpoint.
 
 Sections marked **(planned)** describe what later steps build. Update them when a step changes the design.
 
@@ -9,9 +9,10 @@ Sections marked **(planned)** describe what later steps build. Update them when 
 | Layer      | Choice                                                                                                                                          |
 | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
 | Framework  | Next.js 16 (App Router, Server Actions), React 19, TypeScript                                                                                   |
-| Styling    | Tailwind v4 + daisyUI 5, one dark theme (`c2x2-dark`)                                                                                           |
+| Styling    | Tailwind v4 + daisyUI 5, `c2x2-dark` for the event app, `c2x2-light` for the public site                                                        |
 | Database   | Neon Postgres via `@neondatabase/serverless`, Drizzle ORM + drizzle-kit                                                                         |
 | Validation | Zod (data-access inputs from P04; every Server Action from P05)                                                                                 |
+| Analytics  | PostHog and Vercel Speed Insights, public site only, off until the domain switch                                                                |
 | Tests      | Vitest, for `src/core/`                                                                                                                         |
 | Hosting    | Vercel Hobby; preview deploy per PR                                                                                                             |
 | Domain     | `matchmaking.commander2x2.org` (Cloudflare DNS, CNAME to Vercel, DNS only)                                                                      |
@@ -20,13 +21,14 @@ Sections marked **(planned)** describe what later steps build. Update them when 
 
 ## Environment variables
 
-| Name             | Used by | Notes                                                   |
-| ---------------- | ------- | ------------------------------------------------------- |
-| `DATABASE_URL`   | P01+    | Injected by the Neon integration on Vercel              |
-| `ADMIN_PASSWORD` | P05+    | The organizer's password for `/admin`                   |
-| `SESSION_SECRET` | P05+    | Random 32+ chars; signs admin and player cookies (HMAC) |
+| Name                      | Used by | Notes                                                   |
+| ------------------------- | ------- | ------------------------------------------------------- |
+| `DATABASE_URL`            | P01+    | Injected by the Neon integration on Vercel              |
+| `ADMIN_PASSWORD`          | P05+    | The organizer's password for `/admin`                   |
+| `SESSION_SECRET`          | P05+    | Random 32+ chars; signs admin and player cookies (HMAC) |
+| `NEXT_PUBLIC_POSTHOG_KEY` | P22+    | Public. Production only, from the domain switch on      |
 
-## Folder layout (planned)
+## Folder layout
 
 ```text
 src/
@@ -36,12 +38,18 @@ src/
     standings.ts   points, opponents' match-win %, tiebreak
     pairing.ts     layout, bye/1v1, seating search, warnings
     export.ts      leaderboard.json export
+    leaderboard.ts, deck.ts, banlist.ts, …   schema and logic of each site data file
+  data/        the public site's JSON files; index.ts validates and exports them
+  content/     the rules, in Markdown
+  components/site/   the public site's components
   db/          Drizzle schema, client, queries, migrations, seed script
   lib/         auth (admin cookie), player device token, roster fetch
-  app/         routes (below)
+  app/         routes (below); the public site is in (site)/
 ```
 
-## Routes (planned)
+## Routes
+
+### Event app
 
 | Route                           | Who     | What                                                                |
 | ------------------------------- | ------- | ------------------------------------------------------------------- |
@@ -55,6 +63,23 @@ src/
 | `/admin`                        | admin   | Event list, create event                                            |
 | `/admin/e/[code]`               | admin   | Control panel: players, rounds, timer, results, standings, export   |
 | `/admin/e/[code]/print/[round]` | admin   | Printable pairings for one round                                    |
+
+### Public site
+
+All prerendered, with no database. The JSON files are parsed once in `src/data/index.ts`, so invalid data fails the build. How to edit them: [data-updates.md](data-updates.md).
+
+| Route                    | Source                                                             |
+| ------------------------ | ------------------------------------------------------------------ |
+| `/inicio`                | Home page, `decks.json`. Moves to `/` at the domain switch         |
+| `/regras`                | `src/content/regras/index.md`                                      |
+| `/banlist`               | `banlist.json`                                                     |
+| `/faq`                   | The page file                                                      |
+| `/eventos`               | `events.json`; refreshed hourly, so past events move by themselves |
+| `/decks`                 | `decks.json`                                                       |
+| `/hall-da-fama`          | `leaderboard.json` and `events.json`; refreshed hourly             |
+| `/hall-da-fama/[season]` | `leaderboard.json` and `champions.json`                            |
+| `/campeoes`              | `champions.json`                                                   |
+| `/sitemap.xml`           | `src/app/sitemap.ts`                                               |
 
 ## Data model
 

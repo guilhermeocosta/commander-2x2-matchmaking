@@ -4,6 +4,8 @@
 # Lifecycle scripts (postinstall etc.) are blocked by default. A package only
 # runs its install scripts if it is listed here with `true`.
 allowBuilds:
+  # core-js (via posthog-js): its postinstall only prints a message.
+  core-js: false
   # esbuild (via drizzle-kit, dev only): its postinstall only verifies the
   # binary, which comes from the optional @esbuild/<platform> package anyway.
   esbuild: false
