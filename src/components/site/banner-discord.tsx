@@ -1,0 +1,43 @@
+import Image from "next/image";
+import bannerDiscordImage from "@/assets/banner-discord.png";
+
+interface BannerDiscordProps {
+  className?: string;
+  title?: string;
+  description?: string;
+}
+
+export function BannerDiscord({
+  className = "",
+  title = "Participe do nosso Discord!",
+  description = "Jogue online, participe de eventos e discuta estratégias com outros jogadores.",
+}: BannerDiscordProps) {
+  return (
+    <a
+      className={[
+        "shadow-lg block relative p-12 rounded-lg overflow-hidden md:h-96 h-64 flex items-center",
+        className,
+      ].join(" ")}
+      href="https://discord.gg/Yagy5QfU2s"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <figure className="absolute inset-0">
+        <Image
+          src={bannerDiscordImage}
+          alt=""
+          aria-hidden="true"
+          className="w-full h-full object-cover object-right-bottom brightness-50 md:brightness-100"
+        />
+      </figure>
+
+      <div className="relative z-10 md:max-w-[40%]">
+        <h3 className="md:text-3xl text-2xl font-bold text-shadow text-white">{title}</h3>
+        <p className="md:text-lg text-white/90">{description}</p>
+
+        {/* The whole banner is the link, so the CTA is styled text, not a nested <button>. */}
+        <span className="btn btn-primary btn-lg mt-6">Entrar no Discord</span>
+      </div>
+    </a>
+  );
+}
