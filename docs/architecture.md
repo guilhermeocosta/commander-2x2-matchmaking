@@ -115,6 +115,7 @@ Constraints worth knowing:
 - `pnpm db:migrate` applies pending migrations in one transaction (WebSocket driver); applied ones are skipped.
 - `pnpm db:seed` creates the `TEST` event with 13 players, adding only what is missing.
 - Both scripts run with Node's TypeScript support, load `.env.local` without printing it, and refuse to run with `VERCEL_ENV=production`. Point `.env.local` at a Neon **development branch**, never production.
+- Each Vercel preview gets its own copy of the database, a Neon branch named `preview/<git branch>`. Neon's free plan allows 10 branches, and at the limit every preview fails before it builds, with "Branch limit reached". After merging PRs, delete their `preview/…` branches in the Neon console. Never delete `main` (production) or `dev` (local work).
 - Deploys: Phase 0 runs migrations by hand. Before merging a PR that adds a migration, the organizer runs `pnpm db:migrate` against production with its connection string (write migrations so the deployed version keeps working until the new one is live). Vercel builds don't migrate.
 
 ## Live updates and the timer
