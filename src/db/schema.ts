@@ -195,7 +195,7 @@ export const auditLog = pgTable(
   {
     id: bigint("id", { mode: "number" }).primaryKey().generatedAlwaysAsIdentity(),
     eventId: uuid("event_id").references(() => events.id, { onDelete: "cascade" }),
-    /** `admin`, `player:<event_player_id>` or `system`. */
+    /** `admin`, `player:<event_player_id>`, `system`, or `anonymous` for login attempts. */
     actor: text("actor").notNull(),
     action: text("action").notNull(),
     payload: jsonb("payload").$type<Record<string, unknown>>().notNull().default({}),

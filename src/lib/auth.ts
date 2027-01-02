@@ -1,10 +1,11 @@
 import "server-only";
 
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import { cache } from "react";
 
+import { clientAddress, clientKey } from "./client-key";
 import { MIN_SECRET_LENGTH, passwordsMatch, signSession, verifySession } from "./session";
 
 /**
@@ -40,6 +41,13 @@ export async function login(password: string): Promise<boolean> {
     expires: expiresAt,
   });
   return true;
+}
+
+/** Who is logging in, for the attempt limit. Undefined when the server isn't configured. */
+export async function loginClientKey(): Promise<string | undefined> {
+  const secret = sessionSecret();
+  if (!secret) return undefined;
+  return clientKey(clientAddress((await headers()).get("x-forwarded-for")), secret);
 }
 
 /** Clears the session cookie. Server Actions only. */

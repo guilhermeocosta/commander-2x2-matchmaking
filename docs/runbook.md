@@ -1,6 +1,6 @@
-# Runbook do evento (12/12/2026)
+# Runbook do evento (16/01/2027)
 
-Uma página para o dia: Medieval Cards, 14:00, 3 rodadas de 50 minutos. O app é o principal; o papel impresso é o reserva. A final do Hall da Fama continua no papel.
+Uma página para o dia: torneio de Pre-Cons, Medieval Cards, 14:00, 3 rodadas de 50 minutos. O app é o principal; o papel impresso é o reserva. É o primeiro evento da temporada 2027 · 1º semestre e não tem final do Hall da Fama.
 
 - Admin: `https://matchmaking.commander2x2.org/admin`
 - Jogadores: `https://matchmaking.commander2x2.org` + código do evento (ou o QR do admin)
@@ -11,7 +11,7 @@ Uma página para o dia: Medieval Cards, 14:00, 3 rodadas de 50 minutos. O app é
 ### Na véspera
 
 - [ ] `https://matchmaking.commander2x2.org/api/health` mostra `"db":"up"`.
-- [ ] Entrar no admin e, em **Novo evento**, criar o evento com a data de 12/12 (**Criar evento**). Anotar o código.
+- [ ] Entrar no admin e, em **Novo evento**, criar o evento com a data de 16/01/2027 (**Criar evento**). Anotar o código.
 - [ ] O evento de teste do ensaio foi apagado ou está marcado `[TESTE]`.
 - [ ] Imprimir o QR de entrada (seção **Jogadores**) ou deixar o código escrito num papel grande.
 - [ ] MTG Companion instalado e com login no celular, como reserva.
@@ -49,13 +49,13 @@ Uma página para o dia: Medieval Cards, 14:00, 3 rodadas de 50 minutos. O app é
 - **O app não volta antes da próxima rodada:** continue o evento no MTG Companion ou no papel a partir da classificação atual (última vista no telão ou na folha). Depois do evento, atualize o ranking do site à mão: o export do app só conta o que está nele.
 - **Resultado errado numa rodada já fechada:** corrija em "Resultados da rodada N"; a classificação se atualiza. Antes de **Gerar rodada N+1**, para o pareamento usar o resultado certo.
 - **Uma mesa jogou com as duplas erradas:** em **Resultados**, abra **Alterar duplas** na mesa e escolha as duplas que jogaram. O resultado da mesa é apagado: registre o vencedor de novo (ou peça para alguém da mesa reportar, se a rodada ainda estiver aberta). Se a rodada seguinte já foi sorteada e ainda não publicada, use **Sortear de novo** depois.
+- **"Muitas tentativas" no login do admin:** são 10 tentativas a cada 15 minutos por rede, e todos no Wi-Fi da loja contam juntos. Entre pelo 4G/5G do celular ou espere 15 minutos.
 - **"A página está desatualizada":** recarregue a página e repita.
 
 ## Depois do evento
 
 1. Conferir os resultados da rodada 3 e **Encerrar evento**. O telão mostra "Classificação final".
-2. Final do Hall da Fama no papel.
-3. Em **Exportar**, **Gerar arquivo**. Revisar "Jogadores novos" (nomes digitados que não estão na lista; corrija o vínculo em **Gerenciar** e gere de novo se alguém escolheu o nome errado).
+2. Em **Exportar**, **Gerar arquivo**. Revisar "Jogadores novos" (nomes digitados que não estão na lista; corrija o vínculo em **Gerenciar** e gere de novo se alguém escolheu o nome errado).
    O arquivo grava os resultados na temporada que cobre a data do evento. Se a tela avisar que o site ainda mostra uma temporada anterior, troque o `currentSeason` antes de abrir o PR.
-4. **Baixar** o `leaderboard.json`, trocar o `src/data/leaderboard.json` no repositório do site e abrir o PR.
-5. Pedir as decklists de quem está em **Decklists para coletar** (2 vitórias ou mais, bye conta).
+3. **Baixar** o `leaderboard.json`, trocar o `src/data/leaderboard.json` no repositório do site e abrir o PR.
+4. Pedir as decklists de quem está em **Decklists para coletar** (2 vitórias ou mais, bye conta).

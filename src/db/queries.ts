@@ -2,7 +2,20 @@ import "server-only";
 
 import { randomInt, randomUUID } from "node:crypto";
 
-import { and, asc, count, desc, eq, exists, inArray, isNull, ne, type SQL } from "drizzle-orm";
+import {
+  and,
+  asc,
+  count,
+  desc,
+  eq,
+  exists,
+  gt,
+  inArray,
+  isNull,
+  ne,
+  sql,
+  type SQL,
+} from "drizzle-orm";
 import { z } from "zod";
 
 import { generateEventCode } from "../core/event-code.ts";
@@ -746,4 +759,33 @@ export async function getLastClosedRoundNumber(eventId: string): Promise<number>
 export async function writeAudit(entry: AuditEntryInput): Promise<void> {
   const values = auditEntrySchema.parse(entry);
   await getDb().insert(auditLog).values(values);
+}
+
+/** Logins one client may try within `LOGIN_WINDOW_MIN` minutes, right or wrong. */
+export const MAX_LOGIN_ATTEMPTS = 10;
+export const LOGIN_WINDOW_MIN = 15;
+
+/**
+ * Records a login attempt and returns whether it may go ahead. Call it before checking the
+ * password. `client` is a `clientKey()`, never an address.
+ *
+ * The attempt is written first and counted after, so a burst of parallel requests can't slip
+ * past the limit. A refused client isn't recorded again, so retrying doesn't extend the wait.
+ */
+export async function allowLoginAttempt(client: string): Promise<boolean> {
+  const db = getDb();
+  const recent = and(
+    isNull(auditLog.eventId),
+    eq(auditLog.action, "login_attempt"),
+    gt(auditLog.at, sql`now() - make_interval(mins => ${LOGIN_WINDOW_MIN}::int)`),
+    eq(sql`${auditLog.payload}->>'client'`, client)
+  );
+  if ((await db.$count(auditLog, recent)) >= MAX_LOGIN_ATTEMPTS) return false;
+  await writeAudit({
+    eventId: null,
+    actor: "anonymous",
+    action: "login_attempt",
+    payload: { client },
+  });
+  return (await db.$count(auditLog, recent)) <= MAX_LOGIN_ATTEMPTS;
 }
