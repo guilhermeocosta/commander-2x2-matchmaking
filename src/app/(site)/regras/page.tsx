@@ -13,7 +13,8 @@ const info: PageInfo = {
 
 export const metadata = pageMetadata(info);
 
-// The page is prerendered, so the file is only read while building.
+// Read while building and when the page is refreshed on the server. Next ships the file with the
+// page because its path is fixed.
 const html = renderMarkdown(
   readFileSync(join(process.cwd(), "src/content/regras/index.md"), "utf8")
 );

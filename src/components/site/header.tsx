@@ -34,10 +34,14 @@ export function Header() {
       setOpen(false);
       toggle.current?.focus();
     };
+    // The layout stays mounted between pages, so the browser's Back has to close the menu too.
+    const close = () => setOpen(false);
     document.addEventListener("keydown", onKeyDown);
+    window.addEventListener("popstate", close);
     return () => {
       cancelAnimationFrame(frame);
       document.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("popstate", close);
     };
   }, [open]);
 

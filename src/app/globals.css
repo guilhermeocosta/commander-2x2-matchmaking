@@ -166,8 +166,7 @@ html:has(> body > [data-theme="c2x2-light"]) {
 }
 
 /*
- * Print only (the round print page): paper is white, so this is the one place a light
- * background is allowed. The screen stays dark.
+ * Print only (the round print page): paper is white. The screen stays dark.
  */
 @media print {
   @page {

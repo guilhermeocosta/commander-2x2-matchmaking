@@ -39,7 +39,6 @@ export function pageMetadata({ path, title, description, keywords }: PageInfo): 
     keywords: keywords ?? DEFAULT_KEYWORDS,
     authors: [{ name: AUTHOR }],
     alternates: { canonical: url },
-    icons: { icon: { url: "/favicon.svg", type: "image/svg+xml" } },
     openGraph: {
       title: fullTitle(title),
       description,
