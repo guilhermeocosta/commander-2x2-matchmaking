@@ -28,6 +28,7 @@ Target: run the 2026-12-12 event (3 rounds) end to end in the app. The Hall da F
 | [P18](P18-public-layout.md)      | Public layout                            | review      | P16        | —                             |
 | [P19](P19-faq-banlist.md)        | FAQ and banlist                          | review      | P18        | —                             |
 | [P20](P20-events-decks-home.md)  | Events, decks and home                   | review      | P18, P19   | —                             |
+| [P21](P21-hall-da-fama.md)       | Hall da Fama and champions               | review      | P20        | —                             |
 
 ## Dependency graph
 
