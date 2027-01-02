@@ -19,7 +19,9 @@ General rules for every data file in `src/data/`:
 
 ### 1. Update the ranking: `src/data/leaderboard.json`
 
-Edit the `players` of the season named by `currentSeason` (for example `"2027-1"`). Don't touch the other seasons. For each player who attended:
+**If the event ran in the app**, replace the file with the one exported from the admin ([runbook.md](runbook.md), "Depois do evento") and go to step 2. It already counts the event, so editing by hand as well would count it twice.
+
+Otherwise, edit the `players` of the season named by `currentSeason` (for example `"2027-1"`). Don't touch the other seasons. For each player who attended:
 
 - Increment `stats.eventsAttended` by 1.
 - Add the player's round results to `stats.wins`, `stats.draws` and `stats.losses`. These count **rounds**, not events: a 2-1 day adds `wins: +2, losses: +1`.
