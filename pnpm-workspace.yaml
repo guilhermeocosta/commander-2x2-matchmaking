@@ -46,6 +46,9 @@ overrides:
   # @eslint/eslintrc (dev only).
   "js-yaml@>=4.0.0 <4.3.3": "4.3.3"
   "katex@<0.18.2": "0.18.11"
+  # GHSA-rj75-hqrm-r3gf, GHSA-67xj-gfww-g738: CPU exhaustion in selector parsing, fixed in
+  # 6.1.6. Pulled in by @tailwindcss/typography (build only).
+  "postcss-selector-parser@<6.1.6": "6.1.6"
   # GHSA-67mh-4wv8-2f99: drizzle-kit 0.31 > @esbuild-kit/core-utils pins
   # esbuild 0.18 (dev only). 0.25.12 is the version drizzle-kit itself uses.
   "esbuild@<0.25.0": "0.25.12"

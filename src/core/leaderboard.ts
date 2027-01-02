@@ -1,7 +1,8 @@
 import { z } from "zod";
-// Strict: an unknown field fails the build and the event export instead of being dropped.
+
 import { HttpsUrl, IsoDate, uniqueBy } from "./site-schema.ts";
 
+// Strict objects: an unknown field fails the build and the event export instead of being dropped.
 export const PlayerStatsSchema = z.strictObject({
   eventsAttended: z.number().int().min(0),
   wins: z.number().int().min(0),
