@@ -4,9 +4,14 @@ import { refresh } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 
-import { createEventWithNewCode, writeAudit } from "@/db/queries";
+import {
+  allowLoginAttempt,
+  createEventWithNewCode,
+  LOGIN_WINDOW_MIN,
+  writeAudit,
+} from "@/db/queries";
 import type { EventRow } from "@/db/schema";
-import { isAdmin, LOGIN_PATH, login, logout } from "@/lib/auth";
+import { isAdmin, LOGIN_PATH, login, loginClientKey, logout } from "@/lib/auth";
 
 /** State shown by the forms; `error` is pt-BR copy and never includes internals. */
 export interface FormState {
@@ -19,6 +24,15 @@ const loginSchema = z.object({ password: z.string().min(1).max(200) });
 export async function loginAction(_prev: FormState, formData: FormData): Promise<FormState> {
   const parsed = loginSchema.safeParse({ password: formData.get("password") });
   if (!parsed.success) return { error: "Digite a senha." };
+
+  try {
+    const client = await loginClientKey();
+    if (client && !(await allowLoginAttempt(client))) {
+      return { error: `Muitas tentativas. Espere ${LOGIN_WINDOW_MIN} minutos e tente de novo.` };
+    }
+  } catch {
+    // Without the database nothing behind the login works either, so don't block on it.
+  }
 
   const ok = await login(parsed.data.password);
   try {

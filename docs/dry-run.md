@@ -1,6 +1,6 @@
 # Ensaio do evento (P11)
 
-Roteiro para simular um evento completo de 3 rodadas **em produção** (`https://matchmaking.commander2x2.org`), com 11 participantes, antes de 12/12. Dura cerca de 1h30. Anote tudo o que quebrar ou confundir (tela, horário, o que você esperava) e mande para o agente no fim.
+Roteiro para simular um evento completo de 3 rodadas **em produção** (`https://matchmaking.commander2x2.org`), com 11 participantes, antes do evento. Dura cerca de 1h30. Anote tudo o que quebrar ou confundir (tela, horário, o que você esperava) e mande para o agente no fim.
 
 ## Antes de começar
 
