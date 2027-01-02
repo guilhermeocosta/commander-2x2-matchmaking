@@ -1,4 +1,5 @@
 import Image from "next/image";
+
 import bannerDiscordImage from "@/assets/banner-discord.png";
 
 interface BannerDiscordProps {
