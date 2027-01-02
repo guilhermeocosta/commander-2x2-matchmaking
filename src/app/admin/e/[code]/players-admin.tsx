@@ -19,7 +19,7 @@ export interface AdminPlayer {
   id: string;
   displayName: string;
   rosterId: string | null;
-  /** The roster's name for `rosterId`, when the roster loaded and lists it. */
+  /** The roster's name for `rosterId`, when the roster lists it. */
   rosterName: string | null;
   hasDevice: boolean;
   status: PlayerStatus;
@@ -65,7 +65,7 @@ function RosterSelect({
   current: string | null;
 }) {
   const taken = new Set(takenRosterIds);
-  // Keep a linked id selectable even if the roster no longer lists it (or didn't load).
+  // Keep a linked id selectable even if the roster no longer lists it.
   const missing = current && !roster.some((entry) => entry.id === current);
   return (
     <label className="floating-label">

@@ -6,24 +6,32 @@ Target: run the 2026-12-12 event (3 rounds) end to end in the app. The Hall da F
 
 ## Status
 
-| Step                        | Title                                    | Status      | Depends on | Needs the organizer           |
-| --------------------------- | ---------------------------------------- | ----------- | ---------- | ----------------------------- |
-| [P00](P00-setup.md)         | Setup                                    | done        | —          | —                             |
-| [P01](P01-infra.md)         | Infra and deploy                         | done        | P00        | Yes: Vercel, Neon, Cloudflare |
-| [P02](P02-core-rules.md)    | Core: results and standings              | done        | P00        | —                             |
-| [P03](P03-core-pairing.md)  | Core: pairing engine                     | done        | P02        | —                             |
-| [P04](P04-database.md)      | Database                                 | done        | P01        | —                             |
-| [P05](P05-admin-events.md)  | Admin login and events                   | done        | P04        | —                             |
-| [P06](P06-players.md)       | Players: join, drop, late join           | done        | P05        | —                             |
-| [P07](P07-rounds.md)        | Rounds: generate, review, publish, print | done        | P03, P06   | —                             |
-| [P08](P08-live-views.md)    | Live views and timer                     | done        | P07        | —                             |
-| [P09](P09-results.md)       | Results and standings                    | done        | P08        | —                             |
-| [P10](P10-export.md)        | Season export                            | done        | P09        | —                             |
-| [P11](P11-dry-run.md)       | Dry run and runbook                      | in_progress | P10        | Yes: phones, testers          |
-| [P12](P12-season-format.md) | Season format                            | review      | P10        | —                             |
-| [P13](P13-grouped-teams.md) | Teams shown together                     | review      | P09        | —                             |
-| [P14](P14-change-teams.md)  | Change a table's teams                   | review      | P09        | —                             |
-| [P15](P15-login-limit.md)   | Admin login limit                        | review      | P05        | —                             |
+| Step                             | Title                                    | Status      | Depends on | Needs the organizer           |
+| -------------------------------- | ---------------------------------------- | ----------- | ---------- | ----------------------------- |
+| [P00](P00-setup.md)              | Setup                                    | done        | —          | —                             |
+| [P01](P01-infra.md)              | Infra and deploy                         | done        | P00        | Yes: Vercel, Neon, Cloudflare |
+| [P02](P02-core-rules.md)         | Core: results and standings              | done        | P00        | —                             |
+| [P03](P03-core-pairing.md)       | Core: pairing engine                     | done        | P02        | —                             |
+| [P04](P04-database.md)           | Database                                 | done        | P01        | —                             |
+| [P05](P05-admin-events.md)       | Admin login and events                   | done        | P04        | —                             |
+| [P06](P06-players.md)            | Players: join, drop, late join           | done        | P05        | —                             |
+| [P07](P07-rounds.md)             | Rounds: generate, review, publish, print | done        | P03, P06   | —                             |
+| [P08](P08-live-views.md)         | Live views and timer                     | done        | P07        | —                             |
+| [P09](P09-results.md)            | Results and standings                    | done        | P08        | —                             |
+| [P10](P10-export.md)             | Season export                            | done        | P09        | —                             |
+| [P11](P11-dry-run.md)            | Dry run and runbook                      | in_progress | P10        | Yes: phones, testers          |
+| [P12](P12-season-format.md)      | Season format                            | review      | P10        | —                             |
+| [P13](P13-grouped-teams.md)      | Teams shown together                     | review      | P09        | —                             |
+| [P14](P14-change-teams.md)       | Change a table's teams                   | review      | P09        | —                             |
+| [P15](P15-login-limit.md)        | Admin login limit                        | review      | P05        | —                             |
+| [P16](P16-import-site.md)        | Import the site's data                   | review      | —          | —                             |
+| [P17](P17-one-ranking-schema.md) | One ranking schema                       | review      | P16        | —                             |
+| [P18](P18-public-layout.md)      | Public layout                            | review      | P16        | —                             |
+| [P19](P19-faq-banlist.md)        | FAQ and banlist                          | review      | P18        | —                             |
+| [P20](P20-events-decks-home.md)  | Events, decks and home                   | review      | P18, P19   | —                             |
+| [P21](P21-hall-da-fama.md)       | Hall da Fama and champions               | review      | P20        | —                             |
+| [P22](P22-seo-analytics-docs.md) | Sitemap, analytics and docs              | review      | P21        | —                             |
+| [P23](P23-switch-ready.md)       | Ready for the switch                     | review      | P22        | —                             |
 
 ## Dependency graph
 

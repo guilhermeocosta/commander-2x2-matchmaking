@@ -4,7 +4,12 @@ Guidance for coding agents (and humans) working in this repository. Keep it shor
 
 ## What this is
 
-The matchmaker for **Commander 2x2**, a two-versus-two Magic: The Gathering Commander format played in São Paulo. It runs events: players join from their phones, the app pairs Swiss rounds, runs the round timer, collects results and computes standings. This repo is **Phase 0**, a proof of concept for the 2026-12-12 event. Read [README.md](README.md) for the goals.
+The website of **Commander 2x2**, a two-versus-two Magic: The Gathering Commander format played in São Paulo, in two areas:
+
+- **Public site** (commander2x2.org): rules, banlist, event calendar, decklists, the season ranking and its champions. Static pages from files in this repo.
+- **Event app**: players join from their phones, the app pairs Swiss rounds, runs the round timer, collects results and computes standings. Uses a Postgres database.
+
+Read [README.md](README.md) for the goals. The site moved here from its own Astro repo in January 2027 ([ADR 0005](docs/adr/0005-one-nextjs-codebase.md)); [docs/domain-switch.md](docs/domain-switch.md) has what is left of that move. Never merge on an event day, except to fix a broken event: every merge redeploys the live app.
 
 ## Before you write code
 
@@ -31,11 +36,13 @@ CI runs two workflows on every PR: `ci.yml` (typecheck, lint, format check, mark
 
 ## Conventions
 
-- **Language:** all user-facing copy in Brazilian Portuguese (pt-BR). URLs, routes, file names, identifiers, DB tables and columns, code comments, docs in `docs/` and commit messages in English.
+- **Language:** all user-facing copy in Brazilian Portuguese (pt-BR). File names, identifiers, DB tables and columns, code comments, docs in `docs/` and commit messages in English. URLs of the public site are in Portuguese (`/regras`, `/hall-da-fama`), because they were published that way; the event app's stay as they are.
 - **Domain words:** use the names in [CONTEXT.md](CONTEXT.md). A teammate is a `teammate` in code and a _dupla_ in copy, never a "partner" (Partner is a Magic keyword).
-- **Theme:** dark only. There is one daisyUI theme, `c2x2-dark`, in `src/app/globals.css`. Never add a light theme, a theme toggle or `dark:` variants.
+- **Theme:** the event app is dark only (`c2x2-dark`, the default in `src/app/globals.css`). The public site, `src/app/(site)/`, keeps its old light theme (`c2x2-light`) until the UI revamp makes everything dark. Don't use it anywhere else, and never add a theme toggle or `dark:` variants.
 - **Styling:** daisyUI component classes (`card`, `btn`, `badge`, `table`) and Tailwind utilities. Theme colors are tokens; don't hardcode hex values in components.
 - **Domain logic** (pairing, standings, results, export) lives in `src/core/` as pure TypeScript with **no imports from Next, React or the database**, and has Vitest tests next to it (`*.test.ts`).
+- **Public site:** pages live in `src/app/(site)/` and their components in `src/components/site/`. Each page describes itself in a `PageInfo` (`src/lib/site.ts`), which gives it its title, canonical URL, sharing cards and structured data. They must stay static: no cookies, no database.
+- **Site data** comes from `src/data` (`import { decksData } from "@/data"`), never from the JSON files directly, so it is always validated. Recipes for each change: [docs/data-updates.md](docs/data-updates.md).
 - **Formatting:** Prettier with double quotes, semicolons, width 100, `es5` trailing commas. Don't hand-format; run `pnpm format`.
 - **Dependencies:** add one only when a step calls for it or there is a clear reason; note it in the step's Log. Follow the dependency rules under **Security**.
 - **Commits and PRs:** Conventional Commits. One branch and one PR per step: branch `step/PNN-<slug>`, PR title `feat(pNN): <summary>` (or `chore(pNN)` / `docs(pNN)`). PRs are squash-merged.

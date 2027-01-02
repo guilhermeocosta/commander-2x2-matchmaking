@@ -1,0 +1,150 @@
+{
+  "updatedAt": "2027-01-01",
+  "events": [
+    {
+      "title": "Commander 2x2 - Pre-Cons",
+      "date": "2027-01-16",
+      "time": "14:00",
+      "location": "Medieval Cards - São Paulo",
+      "format": "3 rodadas fixas",
+      "entryFee": "R$ 35,00",
+      "description": "Torneio com decks pré-construídos"
+    },
+    {
+      "title": "Regular Commander 2x2 + Final do Hall da Fama 2026",
+      "date": "2026-12-05",
+      "time": "14:00",
+      "location": "Medieval Cards - São Paulo",
+      "format": "3 rodadas fixas + final do Hall",
+      "entryFee": "R$ 30,00",
+      "description": "Torneio regular que ainda pontua para o Hall da Fama 2026. Depois das 3 rodadas, o Top 4 do ranking presente joga a final: 3 partidas, uma com cada combinação de duplas. Os dois com mais vitórias são os campeões.",
+      "hallFinal": true
+    },
+    {
+      "title": "Regular Commander 2x2",
+      "date": "2026-11-14",
+      "time": "14:00",
+      "location": "Medieval Cards - São Paulo",
+      "format": "3 rodadas fixas",
+      "entryFee": "R$ 30,00",
+      "description": "Torneio regular"
+    },
+    {
+      "title": "Regular Commander 2x2",
+      "date": "2026-10-17",
+      "time": "14:00",
+      "location": "Medieval Cards - São Paulo",
+      "format": "3 rodadas fixas",
+      "entryFee": "R$ 30,00",
+      "description": "Torneio regular"
+    },
+    {
+      "title": "Commander 2x2 - Pre-Cons",
+      "date": "2026-09-12",
+      "time": "14:00",
+      "location": "Medieval Cards - São Paulo",
+      "format": "3 rodadas fixas",
+      "entryFee": "R$ 30,00",
+      "description": "Torneio com decks pré-construídos"
+    },
+    {
+      "title": "Regular Commander 2x2",
+      "date": "2026-08-15",
+      "time": "14:00",
+      "location": "Medieval Cards - São Paulo",
+      "format": "3 rodadas fixas",
+      "entryFee": "R$ 30,00",
+      "description": "Torneio regular"
+    },
+    {
+      "title": "Regular Commander 2x2",
+      "date": "2026-07-18",
+      "time": "14:00",
+      "location": "Medieval Cards - São Paulo",
+      "format": "3 rodadas fixas",
+      "entryFee": "R$ 30,00",
+      "description": "Torneio regular"
+    },
+    {
+      "title": "Commander 2x2 - Pre-Cons",
+      "date": "2026-06-13",
+      "time": "14:00",
+      "location": "Medieval Cards - São Paulo",
+      "format": "3 rodadas fixas",
+      "entryFee": "R$ 30,00",
+      "description": "Torneio com decks pré-construídos"
+    },
+    {
+      "title": "Regular Commander 2x2",
+      "date": "2026-05-09",
+      "time": "14:00",
+      "location": "Medieval Cards - São Paulo",
+      "format": "3 rodadas fixas",
+      "entryFee": "R$ 25,00",
+      "description": "Torneio regular"
+    },
+    {
+      "title": "Commander 2x2 - Pre-Cons",
+      "date": "2026-04-11",
+      "time": "14:00",
+      "location": "Medieval Cards - São Paulo",
+      "format": "3 rodadas fixas",
+      "entryFee": "R$ 25,00",
+      "description": "Torneio com decks pré-construídos"
+    },
+    {
+      "title": "Regular Commander 2x2",
+      "date": "2026-03-07",
+      "time": "14:00",
+      "location": "Medieval Cards - São Paulo",
+      "format": "3 rodadas fixas",
+      "entryFee": "R$ 25,00",
+      "description": "Torneio regular"
+    },
+    {
+      "title": "Regular Commander 2x2",
+      "date": "2026-02-07",
+      "time": "14:00",
+      "location": "Medieval Cards - São Paulo",
+      "format": "3 rodadas fixas",
+      "entryFee": "R$ 25,00",
+      "description": "Torneio regular"
+    },
+    {
+      "title": "Regular Commander 2x2",
+      "date": "2026-01-10",
+      "time": "14:00",
+      "location": "Behbibenn Tatuapé - São Paulo",
+      "format": "3 rodadas fixas",
+      "entryFee": "R$ 25,00",
+      "description": "Torneio regular"
+    },
+    {
+      "title": "Regular Commander 2x2",
+      "date": "2025-12-13",
+      "time": "14:00",
+      "location": "Medieval Cards - São Paulo",
+      "format": "3 rodadas fixas",
+      "entryFee": "R$ 25,00",
+      "description": "Torneio regular"
+    },
+    {
+      "title": "Regular Commander 2x2",
+      "date": "2025-11-08",
+      "time": "14:00",
+      "location": "Medieval Cards - São Paulo",
+      "format": "3 rodadas fixas",
+      "entryFee": "R$ 25,00",
+      "description": "Torneio regular"
+    },
+    {
+      "title": "Torneio de Lançamento",
+      "date": "2025-09-27",
+      "time": "14:00",
+      "location": "Medieval Cards - São Paulo",
+      "format": "3 rodadas fixas",
+      "entryFee": "R$ 25,00",
+      "description": "Evento de testes do Commander 2x2"
+    }
+  ]
+}

@@ -1,0 +1,778 @@
+{
+  "updatedAt": "2026-11-12",
+  "decks": [
+    {
+      "id": "evt-2026-10-17-gui-gui-ingris",
+      "event": "2026-10-17 — medieval",
+      "date": "2026-10-17",
+      "player": "Guilherme Costa",
+      "commanders": ["Ingris Stingerquill"],
+      "colors": ["B", "R"],
+      "platform": "archidekt",
+      "url": "https://archidekt.com/decks/28334332/gui_ingriss",
+      "record": "3-0-0",
+      "notes": "",
+      "image_url": [
+        "https://cards.scryfall.io/normal/front/6/4/6471b135-33a8-4005-9a07-ebb74e0bf145.jpg"
+      ]
+    },
+    {
+      "id": "evt-2026-10-17-claudio-claudio-namor",
+      "event": "2026-10-17 — medieval",
+      "date": "2026-10-17",
+      "player": "Cláudio Bonfim",
+      "commanders": ["Namor the Sub-Mariner"],
+      "colors": ["U"],
+      "platform": "archidekt",
+      "url": "https://archidekt.com/decks/28334649/claudio_namor",
+      "record": "2-1-0",
+      "notes": "",
+      "image_url": [
+        "https://cards.scryfall.io/normal/front/7/a/7aaefcf9-fbe1-4767-92a5-09825761d116.jpg"
+      ]
+    },
+    {
+      "id": "evt-2026-10-17-ezequiel-ezequiel-gandalf",
+      "event": "2026-10-17 — medieval",
+      "date": "2026-10-17",
+      "player": "Ezequiel Tizio",
+      "commanders": ["Gandalf, Goblins' Bane // Flameshape"],
+      "colors": ["R"],
+      "platform": "archidekt",
+      "url": "https://archidekt.com/decks/28334618/ezequiel_gandalf",
+      "record": "2-1-0",
+      "notes": "",
+      "image_url": [
+        "https://cards.scryfall.io/normal/front/e/f/efc66a6b-8ac7-4cb7-82f1-710fb0e86f82.jpg"
+      ]
+    },
+    {
+      "id": "evt-2026-10-17-diego-diego-eshki",
+      "event": "2026-10-17 — medieval",
+      "date": "2026-10-17",
+      "player": "Diego Ramos",
+      "commanders": ["Eshki Dragonclaw"],
+      "colors": ["G", "U", "R"],
+      "platform": "archidekt",
+      "url": "https://archidekt.com/decks/28334238/diego_eshki",
+      "record": "2-1-0",
+      "notes": "",
+      "image_url": [
+        "https://cards.scryfall.io/normal/front/0/d/0d369c44-78ee-4f3c-bf2b-cddba7fe26d4.jpg"
+      ]
+    },
+    {
+      "id": "evt-2026-10-17-felipe-amalfi-felipe-queza",
+      "event": "2026-10-17 — medieval",
+      "date": "2026-10-17",
+      "player": "Felipe Amalfi",
+      "commanders": ["Queza, Augur of Agonies"],
+      "colors": ["W", "U", "B"],
+      "platform": "archidekt",
+      "url": "https://archidekt.com/decks/28334525/felipe_queza",
+      "record": "2-1-0",
+      "notes": "",
+      "image_url": [
+        "https://cards.scryfall.io/normal/front/7/e/7edb7a26-82be-4efd-9a5c-a3816e1ee2d6.jpg"
+      ]
+    },
+    {
+      "id": "evt-2026-10-17-piske-piske-dihada",
+      "event": "2026-10-17 — medieval",
+      "date": "2026-10-17",
+      "player": "Felipe Piske",
+      "commanders": ["Dihada, Binder of Wills"],
+      "colors": ["R", "W", "B"],
+      "platform": "archidekt",
+      "url": "https://archidekt.com/decks/28334464/piske_dihada",
+      "record": "2-1-0",
+      "notes": "",
+      "image_url": [
+        "https://cards.scryfall.io/normal/front/d/d/ddeb54d6-a600-42b9-98df-20f8d58caed8.jpg"
+      ]
+    },
+
+    {
+      "id": "evt-2026-08-15-claudio-claudio-ral",
+      "event": "2026-08-15 — medieval",
+      "date": "2026-08-15",
+      "player": "Cláudio Bonfim",
+      "commanders": ["Ral, Monsoon Mage"],
+      "colors": ["R", "U"],
+      "platform": "archidekt",
+      "url": "https://archidekt.com/decks/26039256/claudio_ral",
+      "record": "2-1-0",
+      "notes": "",
+      "image_url": [
+        "https://cards.scryfall.io/normal/front/4/3/438d8a26-ddc9-4829-8aff-22d6af6575cf.jpg?1783911228"
+      ]
+    },
+    {
+      "id": "evt-2026-08-15-rapha-rapha-edgar-markov",
+      "event": "2026-08-15 — medieval",
+      "date": "2026-08-15",
+      "player": "Raphael Souza",
+      "commanders": ["Edgar Markov"],
+      "colors": ["R", "W", "B"],
+      "platform": "archidekt",
+      "url": "https://archidekt.com/decks/26039341/rapha_edgar_markov",
+      "record": "2-1-0",
+      "notes": "",
+      "image_url": [
+        "https://cards.scryfall.io/normal/front/a/5/a577ba08-0aa8-45be-aa83-d5078770127c.jpg?1783908078"
+      ]
+    },
+    {
+      "id": "evt-2026-08-15-felipe-amalfi-felipe-amalfi-satya",
+      "event": "2026-08-15 — medieval",
+      "date": "2026-08-15",
+      "player": "Felipe Amalfi",
+      "commanders": ["Satya, Aetherflux Genius"],
+      "colors": ["R", "W", "U"],
+      "platform": "archidekt",
+      "url": "https://archidekt.com/decks/26039380/felipe_amalfi_satya",
+      "record": "2-1-0",
+      "notes": "",
+      "image_url": [
+        "https://cards.scryfall.io/normal/front/3/b/3b964bbe-54cc-425c-9cc6-c877f82af7ba.jpg?1783911437"
+      ]
+    },
+    {
+      "id": "evt-2026-07-18-raphael-rapha-edgar-markov",
+      "event": "2026-07-18 — medieval",
+      "date": "2026-07-18",
+      "player": "Raphael Souza",
+      "commanders": ["Edgar Markov"],
+      "colors": ["R", "W", "B"],
+      "platform": "archidekt",
+      "url": "https://archidekt.com/decks/26039803/rapha_edgar_markov",
+      "record": "2-1-0",
+      "notes": "",
+      "image_url": [
+        "https://cards.scryfall.io/normal/front/a/5/a577ba08-0aa8-45be-aa83-d5078770127c.jpg?1783908078"
+      ]
+    },
+    {
+      "id": "evt-2026-07-18-claudio-claudio-lumra",
+      "event": "2026-07-18 — medieval",
+      "date": "2026-07-18",
+      "player": "Cláudio Bonfim",
+      "commanders": ["Lumra, Bellow of the Woods"],
+      "colors": ["G"],
+      "platform": "archidekt",
+      "url": "https://archidekt.com/decks/26039707/claudio_lumra",
+      "record": "3-0-0",
+      "notes": "",
+      "image_url": [
+        "https://cards.scryfall.io/normal/front/a/e/ae4f3aaf-3960-48cd-b34b-32e4ae5ae088.jpg?1785161492"
+      ]
+    },
+    {
+      "id": "evt-2026-07-18-guilherme-gui-splinter",
+      "event": "2026-07-18 — medieval",
+      "date": "2026-07-18",
+      "player": "Guilherme Costa",
+      "commanders": ["Splinter, Aging Champion"],
+      "colors": ["W"],
+      "platform": "archidekt",
+      "url": "https://archidekt.com/decks/26039750/gui_splinter",
+      "record": "3-0-0",
+      "notes": "",
+      "image_url": [
+        "https://cards.scryfall.io/normal/front/9/a/9a9cd2d2-74ba-497a-828c-ba22fbb9f2b1.jpg?1783904140"
+      ]
+    },
+    {
+      "id": "evt-2026-07-18-felipe-piske-piske-dihada",
+      "event": "2026-07-18 — medieval",
+      "date": "2026-07-18",
+      "player": "Felipe Piske",
+      "commanders": ["Dihada, Binder of Wills"],
+      "colors": ["R", "W", "B"],
+      "platform": "archidekt",
+      "url": "https://archidekt.com/decks/26039838/piske_dihada",
+      "record": "2-1-0",
+      "notes": "",
+      "image_url": [
+        "https://cards.scryfall.io/normal/front/d/d/ddeb54d6-a600-42b9-98df-20f8d58caed8.jpg?1783921477"
+      ]
+    },
+    {
+      "id": "evt-2026-05-09-jose-graha",
+      "event": "2026-05-09 — medieval",
+      "date": "2026-05-09",
+      "player": "José Coutinho",
+      "commanders": ["G'raha Tia, Scion Reborn"],
+      "colors": ["W", "B", "U"],
+      "platform": "archidekt",
+      "url": "https://archidekt.com/decks/24066337/jose_graha",
+      "record": "3-0-0",
+      "notes": "",
+      "image_url": [
+        "https://cards.scryfall.io/normal/front/f/9/f90eb8ef-ad70-4d6c-9958-e6153f8599bc.jpg?1782686053"
+      ]
+    },
+    {
+      "id": "evt-2026-05-09-gui-ragost",
+      "event": "2026-05-09 — medieval",
+      "date": "2026-05-09",
+      "player": "Guilherme Costa",
+      "commanders": ["Ragost, Deft Gastronaut"],
+      "colors": ["R", "W"],
+      "platform": "archidekt",
+      "url": "https://archidekt.com/decks/24066254/gui_ragost",
+      "record": "3-0-0",
+      "notes": "",
+      "image_url": [
+        "https://cards.scryfall.io/normal/front/0/1/011374c3-f69d-4573-8c32-5bd0fe083d6a.jpg?1782685429"
+      ]
+    },
+    {
+      "id": "evt-2026-05-09-ylrin-azusa",
+      "event": "2026-05-09 — medieval",
+      "date": "2026-05-09",
+      "player": "Ylrin Henrique",
+      "commanders": ["Azusa, Lost but Seeking"],
+      "colors": ["G"],
+      "platform": "archidekt",
+      "url": "https://archidekt.com/decks/24066489/ylrin_azusa",
+      "record": "2-1-0",
+      "notes": "",
+      "image_url": [
+        "https://cards.scryfall.io/normal/front/2/f/2fe97fbe-a6d6-4e96-8c26-f81bcdf579a1.jpg?1782733119"
+      ]
+    },
+    {
+      "id": "evt-2026-05-09-vito-aminatou",
+      "event": "2026-05-09 — medieval",
+      "date": "2026-05-09",
+      "player": "Vito Muniz",
+      "commanders": ["Aminatou, the Fateshifter"],
+      "colors": ["W", "U", "B"],
+      "platform": "archidekt",
+      "url": "https://archidekt.com/decks/24066432/vito_aminatou",
+      "record": "2-1-0",
+      "notes": "",
+      "image_url": [
+        "https://cards.scryfall.io/normal/front/b/c/bc010302-e715-4946-89eb-a214e0b836ba.jpg?1782737855"
+      ]
+    },
+    {
+      "id": "evt-2026-05-09-claudio-lumra",
+      "event": "2026-05-09 — medieval",
+      "date": "2026-05-09",
+      "player": "Cláudio Bonfim",
+      "commanders": ["Lumra, Bellow of the Woods"],
+      "colors": ["G"],
+      "platform": "archidekt",
+      "url": "https://archidekt.com/decks/24066379/claudio_",
+      "record": "2-1-0",
+      "notes": "",
+      "image_url": [
+        "https://cards.scryfall.io/normal/front/a/e/ae4f3aaf-3960-48cd-b34b-32e4ae5ae088.jpg?1782690487"
+      ]
+    },
+
+    {
+      "id": "evt-2026-03-07-guilherme-obyra",
+      "event": "2026-03-07 — medieval",
+      "date": "2026-03-07",
+      "player": "Guilherme Costa",
+      "commanders": ["Obyra, Dreaming Duelist"],
+      "colors": ["U", "B"],
+      "platform": "archidekt",
+      "url": "https://archidekt.com/decks/21552775/guilherme_obyra",
+      "record": "3-0-0",
+      "notes": "",
+      "image_url": [
+        "https://cards.scryfall.io/normal/front/6/3/63ce03ee-279b-4955-98e3-9ce1990f8b7b.jpg?1692939395"
+      ]
+    },
+    {
+      "id": "evt-2026-03-07-vito-aminatou",
+      "event": "2026-03-07 — medieval",
+      "date": "2026-03-07",
+      "player": "Vito Muniz",
+      "commanders": ["Aminatou, the Fateshifter"],
+      "colors": ["W", "U", "B"],
+      "platform": "archidekt",
+      "url": "https://archidekt.com/decks/21552806/vito_aminatou",
+      "record": "2-1-0",
+      "notes": "",
+      "image_url": [
+        "https://cards.scryfall.io/normal/front/b/c/bc010302-e715-4946-89eb-a214e0b836ba.jpg?1673148265"
+      ]
+    },
+    {
+      "id": "evt-2026-03-07-felipe-hapatra",
+      "event": "2026-03-07 — medieval",
+      "date": "2026-03-07",
+      "player": "Felipe Amalfi",
+      "commanders": ["Hapatra, Vizier of Poisons"],
+      "colors": ["B", "G"],
+      "platform": "archidekt",
+      "url": "https://archidekt.com/decks/21552762/felipe_hapatra",
+      "record": "2-1-0",
+      "notes": "",
+      "image_url": [
+        "https://cards.scryfall.io/normal/front/d/1/d19e17fc-ae3e-4533-ab94-70d5f2e1b8cd.jpg?1767731346"
+      ]
+    },
+
+    {
+      "id": "evt-2026-02-07-claudio-the-reaper-king-no-more",
+      "event": "2026-02-07 — Medieval",
+      "date": "2026-02-07",
+      "player": "Cláudio Bonfim",
+      "commanders": ["The Reaper, King No More"],
+      "colors": ["R", "B", "G"],
+      "platform": "archidekt",
+      "url": "https://archidekt.com/decks/20573180/cludio_the_reaper_king_no_more",
+      "record": "3-0-0",
+      "notes": "",
+      "image_url": [
+        "https://cards.scryfall.io/normal/front/d/2/d2119f3f-27d2-4d43-a5ef-35c1b73d182a.jpg?1768940608"
+      ]
+    },
+    {
+      "id": "evt-2026-02-07-piske-edgar-markov",
+      "event": "2026-02-07 — Medieval",
+      "date": "2026-02-07",
+      "player": "Felipe Piske",
+      "commanders": ["Edgar Markov"],
+      "colors": ["R", "B", "W"],
+      "platform": "archidekt",
+      "url": "https://archidekt.com/decks/20573099/piske_edgar_markov",
+      "record": "2-1-0",
+      "notes": "",
+      "image_url": [
+        "https://cards.scryfall.io/normal/front/0/8/089b6e6f-c178-4612-866f-da9cbc01b442.jpg?1736468886"
+      ]
+    },
+    {
+      "id": "evt-2026-02-07-marcelo-blanka",
+      "event": "2026-02-07 — Medieval",
+      "date": "2026-02-07",
+      "player": "Marcelo Matheus",
+      "commanders": ["Blanka, Ferocious Friend"],
+      "colors": ["R", "G"],
+      "platform": "archidekt",
+      "url": "https://archidekt.com/decks/20573154/marcelo_blanka",
+      "record": "2-1-0",
+      "notes": "",
+      "image_url": [
+        "https://cards.scryfall.io/normal/front/2/6/26fecfd4-40c1-4ed3-bf58-22c7b98699a9.jpg?1757465346"
+      ]
+    },
+    {
+      "id": "evt-2026-02-07-guilherme-klothys",
+      "event": "2026-02-07 — Medieval",
+      "date": "2026-02-07",
+      "player": "Guilherme Costa",
+      "commanders": ["Klothys, God of Destiny"],
+      "colors": ["R", "G"],
+      "platform": "archidekt",
+      "url": "https://archidekt.com/decks/20573078/guilherme_klothys",
+      "record": "2-1-0",
+      "notes": "",
+      "image_url": [
+        "https://cards.scryfall.io/normal/front/f/6/f62a5e40-8fad-4efc-81ae-fb3e3b5b6cab.jpg?1723443429"
+      ]
+    },
+    {
+      "id": "evt-2026-02-07-felipe-amalfi-alesha",
+      "event": "2026-02-07 — Medieval",
+      "date": "2026-02-07",
+      "player": "Felipe Amalfi",
+      "commanders": ["Alesha, Who Laughs at Fate"],
+      "colors": ["R", "B"],
+      "platform": "archidekt",
+      "url": "https://archidekt.com/decks/20573217/felipe_amalfi_alesha_who_laughs_at_fate",
+      "record": "2-1-0",
+      "notes": "",
+      "image_url": [
+        "https://cards.scryfall.io/normal/front/a/9/a93e3406-4e29-4bc0-ae52-cbd2ac1f99a4.jpg?1730489026"
+      ]
+    },
+
+    {
+      "id": "evt-2026-01-10-guilherme-raffine",
+      "event": "2026-01-10 — Behbibenn Taverna Pub",
+      "date": "2026-01-10",
+      "player": "Guilherme Costa",
+      "commanders": ["Raffine, Scheming Seer"],
+      "colors": ["U", "W", "B"],
+      "platform": "archidekt",
+      "url": "https://archidekt.com/decks/19609926/guilherme_raffine",
+      "record": "3-0-0",
+      "notes": "",
+      "image_url": [
+        "https://cards.scryfall.io/normal/front/7/1/716a44b4-f6b0-4f14-a270-6442aed3251f.jpg?1711471750"
+      ]
+    },
+    {
+      "id": "evt-2026-01-10-eduardo-teshar",
+      "event": "2026-01-10 — Behbibenn Taverna Pub",
+      "date": "2026-01-10",
+      "player": "Eduardo",
+      "commanders": ["Teshar, Ancestor's Apostle"],
+      "colors": ["W"],
+      "platform": "archidekt",
+      "url": "https://archidekt.com/decks/19609655/eduardo_teshar",
+      "record": "2-1-0",
+      "notes": "",
+      "image_url": [
+        "https://cards.scryfall.io/normal/front/e/8/e8a9b45b-d466-4c06-9a25-6edb6e8f6f2f.jpg?1690017040"
+      ]
+    },
+    {
+      "id": "evt-2026-01-10-felipe-piske-lurrus",
+      "event": "2026-01-10 — Behbibenn Taverna Pub",
+      "date": "2026-01-10",
+      "player": "Felipe Piske",
+      "commanders": ["Lurrus of the Dream-Den"],
+      "colors": ["W", "B"],
+      "platform": "archidekt",
+      "url": "https://archidekt.com/decks/19609491/felipe_piske_lurrus",
+      "record": "2-1-0",
+      "notes": "",
+      "image_url": [
+        "https://cards.scryfall.io/normal/front/5/a/5ad36fb2-c44e-4085-ba0d-54277841ad3a.jpg?1764801075"
+      ]
+    },
+    {
+      "id": "evt-2026-01-10-claudio-meren",
+      "event": "2026-01-10 — Behbibenn Taverna Pub",
+      "date": "2026-01-10",
+      "player": "Cláudio Bonfim",
+      "commanders": ["Meren of Clan Nel Toth"],
+      "colors": ["B", "G"],
+      "platform": "archidekt",
+      "url": "https://archidekt.com/decks/19609779/cludio_meren",
+      "record": "2-1-0",
+      "notes": "",
+      "image_url": [
+        "https://cards.scryfall.io/normal/front/5/0/508b1442-bf2c-4ad6-9bcf-bd894e081ab6.jpg?1743207181"
+      ]
+    },
+
+    {
+      "id": "evt-2025-12-13-ezequiel-arbaaz",
+      "event": "2025-12-13 — Medieval",
+      "date": "2025-12-13",
+      "player": "Ezequiel Tizio",
+      "commanders": ["Arbaaz Mir"],
+      "colors": ["W", "R"],
+      "platform": "archidekt",
+      "url": "https://archidekt.com/decks/18758213/ezequiel_arbazz_mir",
+      "record": "3-0-0",
+      "notes": "",
+      "image_url": [
+        "https://cards.scryfall.io/normal/front/c/7/c7187506-4af3-47e9-bad0-4ce8c78ccc10.jpg?1721423915"
+      ]
+    },
+    {
+      "id": "evt-2025-12-13-felipe-arabella",
+      "event": "2025-12-13 — Medieval",
+      "date": "2025-12-13",
+      "player": "Felipe Amalfi",
+      "commanders": ["Arabella, Abandoned Doll"],
+      "colors": ["W", "R"],
+      "platform": "archidekt",
+      "url": "https://archidekt.com/decks/18758345/felipe_arabella",
+      "record": "3-0-0",
+      "notes": "",
+      "image_url": [
+        "https://cards.scryfall.io/normal/front/f/6/f683d5a1-b8bf-446f-9fe3-88a4398bf3cf.jpg?1726286645"
+      ]
+    },
+    {
+      "id": "evt-2025-12-13-guilherme-raffine",
+      "event": "2025-12-13 — Medieval",
+      "date": "2025-12-13",
+      "player": "Guilherme Costa",
+      "commanders": ["Raffine, Scheming Seer"],
+      "colors": ["W", "U", "B"],
+      "platform": "archidekt",
+      "url": "https://archidekt.com/decks/18758395/guilherme_raffine",
+      "record": "2-1-0",
+      "notes": "",
+      "image_url": [
+        "https://cards.scryfall.io/normal/front/7/1/716a44b4-f6b0-4f14-a270-6442aed3251f.jpg?1711471750"
+      ]
+    },
+    {
+      "id": "evt-2025-12-13-yan-rakdos",
+      "event": "2025-12-13 — Medieval",
+      "date": "2025-12-13",
+      "player": "Yan Ottoboni",
+      "commanders": ["Rakdos, Lord of Riots"],
+      "colors": ["R", "B"],
+      "platform": "archidekt",
+      "url": "https://archidekt.com/decks/18758443/yan_rakdos",
+      "record": "2-1-0",
+      "notes": "",
+      "image_url": [
+        "https://cards.scryfall.io/normal/front/3/d/3d0d5a41-8251-437c-a4a0-3b712281ebb0.jpg?1726285245"
+      ]
+    },
+    {
+      "id": "evt-2025-12-13-marcelo-sidisi",
+      "event": "2025-12-13 — Medieval",
+      "date": "2025-12-13",
+      "player": "Marcelo Matheus",
+      "commanders": ["Sidisi, Brood Tyrant"],
+      "colors": ["G", "U", "B"],
+      "platform": "archidekt",
+      "url": "https://archidekt.com/decks/18758469/marcelo_sidisi",
+      "record": "2-1-0",
+      "notes": "",
+      "image_url": [
+        "https://cards.scryfall.io/normal/front/6/b/6b8e44d4-db67-4bf4-97c0-ffe6a0eb2954.jpg?1689999255"
+      ]
+    },
+    {
+      "id": "evt-2025-12-13-raphael-emry",
+      "event": "2025-12-13 — Medieval",
+      "date": "2025-12-13",
+      "player": "Raphael Souza",
+      "commanders": ["Emry, Lurker of the Loch"],
+      "colors": ["U"],
+      "platform": "archidekt",
+      "url": "https://archidekt.com/decks/18758511/raphael_emry",
+      "record": "2-1-0",
+      "notes": "",
+      "image_url": [
+        "https://cards.scryfall.io/normal/front/c/9/c977d89a-bfd1-4e98-9d95-3e41c53dd188.jpg?1752944590"
+      ]
+    },
+    {
+      "id": "evt-2025-12-13-jefferson-mogis",
+      "event": "2025-12-13 — Medieval",
+      "date": "2025-12-13",
+      "player": "Jefferson Luiz",
+      "commanders": ["Mogis, God of Slaughter"],
+      "colors": ["B", "R"],
+      "platform": "archidekt",
+      "url": "https://archidekt.com/decks/18758618/jefferson_mogis",
+      "record": "2-1-0",
+      "notes": "",
+      "image_url": [
+        "https://cards.scryfall.io/normal/front/5/2/521911e5-9ce5-4d55-bfc4-fbfeba4047fe.jpg?1726284501"
+      ]
+    },
+    {
+      "id": "evt-2025-12-13-claudio-omo",
+      "event": "2025-12-13 — Medieval",
+      "date": "2025-12-13",
+      "player": "Cláudio Bonfim",
+      "commanders": ["Omo, Queen of Vesuva"],
+      "colors": ["B", "U"],
+      "platform": "archidekt",
+      "url": "https://archidekt.com/decks/18758651/cludio_omo",
+      "record": "2-1-0",
+      "notes": "",
+      "image_url": [
+        "https://cards.scryfall.io/normal/front/e/5/e5d1c814-4c22-4917-95ae-dffaf491db32.jpg?1727175657"
+      ]
+    },
+
+    {
+      "id": "evt-2025-11-08-guilherme-raffine",
+      "event": "2025-11-08 — Medieval",
+      "date": "2025-11-08",
+      "player": "Guilherme Costa",
+      "commanders": ["Raffine, Scheming Seer"],
+      "colors": ["W", "U", "B"],
+      "platform": "archidekt",
+      "url": "https://archidekt.com/decks/17947351/gui_raffine_2x2",
+      "record": "3-0-0",
+      "notes": "",
+      "image_url": [
+        "https://cards.scryfall.io/normal/front/7/1/716a44b4-f6b0-4f14-a270-6442aed3251f.jpg?1711471750"
+      ]
+    },
+    {
+      "id": "evt-2025-11-08-heitor-hylda",
+      "event": "2025-11-08 — Medieval",
+      "date": "2025-11-08",
+      "player": "Heitor Castro",
+      "commanders": ["Hylda of the Icy Crown"],
+      "colors": ["W", "U"],
+      "platform": "archidekt",
+      "url": "https://archidekt.com/decks/17947173/heitor_hylda_tap_control",
+      "record": "2-1-0",
+      "notes": "",
+      "image_url": [
+        "https://cards.scryfall.io/normal/front/a/e/ae9231fd-053d-4b84-a7a8-86063465bc49.jpg?1692939339"
+      ]
+    },
+    {
+      "id": "evt-2025-11-08-vito-aminatou",
+      "event": "2025-11-08 — Medieval",
+      "date": "2025-11-08",
+      "player": "Vito Muniz",
+      "commanders": ["Aminatou, the Fateshifter"],
+      "colors": ["W", "U", "B"],
+      "platform": "archidekt",
+      "url": "https://archidekt.com/decks/17947218/vito_aminatou",
+      "record": "2-1-0",
+      "notes": "",
+      "image_url": [
+        "https://cards.scryfall.io/normal/front/b/c/bc010302-e715-4946-89eb-a214e0b836ba.jpg?1673148265"
+      ]
+    },
+    {
+      "id": "evt-2025-11-08-felipe-lurrus",
+      "event": "2025-11-08 — Medieval",
+      "date": "2025-11-08",
+      "player": "Felipe Piske",
+      "commanders": ["Lurrus of the Dream-Den"],
+      "colors": ["W", "U", "B"],
+      "platform": "archidekt",
+      "url": "https://archidekt.com/decks/17947208/felipe_lurrus",
+      "record": "2-1-0",
+      "notes": "",
+      "image_url": [
+        "https://cards.scryfall.io/normal/front/5/a/5ad36fb2-c44e-4085-ba0d-54277841ad3a.jpg?1764801075"
+      ]
+    },
+    {
+      "id": "evt-2025-11-08-jose-terra",
+      "event": "2025-11-08 — Medieval",
+      "date": "2025-11-08",
+      "player": "José Coutinho",
+      "commanders": ["Terra, Herald of Hope"],
+      "colors": ["W", "R", "B"],
+      "platform": "archidekt",
+      "url": "https://archidekt.com/decks/17947158/jos_revival_trance",
+      "record": "2-1-0",
+      "notes": "",
+      "image_url": [
+        "https://cards.scryfall.io/normal/front/5/a/5aa1a2d7-6133-41a9-9662-9008d1309935.jpg?1752052929"
+      ]
+    },
+    {
+      "id": "evt-2025-11-08-ezequiel-arbaaz",
+      "event": "2025-11-08 — Medieval",
+      "date": "2025-11-08",
+      "player": "Ezequiel Tizio",
+      "commanders": ["Arbaaz Mir"],
+      "colors": ["W", "R"],
+      "platform": "archidekt",
+      "url": "https://archidekt.com/decks/17947132/ezequiel_arbaaz_mir",
+      "record": "2-1-0",
+      "notes": "",
+      "image_url": [
+        "https://cards.scryfall.io/normal/front/c/7/c7187506-4af3-47e9-bad0-4ce8c78ccc10.jpg?1721423915"
+      ]
+    },
+
+    {
+      "id": "evt-2025-09-27-guilherme-kroxa",
+      "event": "2025-09-27 — Medieval",
+      "date": "2025-09-27",
+      "player": "Guilherme Costa",
+      "commanders": ["Kroxa, Titan of Death's Hunger"],
+      "colors": ["B", "R"],
+      "platform": "archidekt",
+      "url": "https://archidekt.com/decks/17862038/guilherme_fear_hunger",
+      "record": "3-0-0",
+      "notes": "",
+      "image_url": [
+        "https://cards.scryfall.io/normal/front/c/e/cee0459b-9aac-4d2f-abe4-4d5fedde7eb8.jpg?1581481096"
+      ]
+    },
+    {
+      "id": "evt-2025-09-27-ezequiel-arbaaz",
+      "event": "2025-09-27 — Medieval",
+      "date": "2025-09-27",
+      "player": "Ezequiel Tizio",
+      "commanders": ["Arbaaz Mir"],
+      "colors": ["W", "R"],
+      "platform": "archidekt",
+      "url": "https://archidekt.com/decks/17862097/ezequiel_arbaaz_mir",
+      "record": "3-0-0",
+      "notes": "",
+      "image_url": [
+        "https://cards.scryfall.io/normal/front/c/7/c7187506-4af3-47e9-bad0-4ce8c78ccc10.jpg?1721423915"
+      ]
+    },
+    {
+      "id": "evt-2025-09-27-felipe-tivit",
+      "event": "2025-09-27 — Medieval",
+      "date": "2025-09-27",
+      "player": "Felipe Amalfi",
+      "commanders": ["Tivit, Seller of Secrets"],
+      "colors": ["W", "U", "B"],
+      "platform": "archidekt",
+      "url": "https://archidekt.com/decks/17862136/felipe_tivit",
+      "record": "2-1-0",
+      "notes": "",
+      "image_url": [
+        "https://cards.scryfall.io/normal/front/9/2/9235977e-a999-4ed0-83a3-742be87b13bb.jpg?1673481721"
+      ]
+    },
+    {
+      "id": "evt-2025-09-27-ian-veyran",
+      "event": "2025-09-27 — Medieval",
+      "date": "2025-09-27",
+      "player": "Ian",
+      "commanders": ["Veyran, Voice of Duality"],
+      "colors": ["U", "R"],
+      "platform": "archidekt",
+      "url": "https://archidekt.com/decks/17862316/ian_veyran",
+      "record": "2-1-0",
+      "notes": "",
+      "image_url": [
+        "https://cards.scryfall.io/normal/front/9/0/90197eca-271c-4047-90e0-00b2579a94f2.jpg?1743207260"
+      ]
+    },
+    {
+      "id": "evt-2025-09-27-joao-yamada-vaan",
+      "event": "2025-09-27 — Medieval",
+      "date": "2025-09-27",
+      "player": "João Yamada",
+      "commanders": ["Vaan, Street Thief"],
+      "colors": ["R"],
+      "platform": "archidekt",
+      "url": "https://archidekt.com/decks/17862437/jun_mono_red_steal",
+      "record": "2-1-0",
+      "notes": "",
+      "image_url": [
+        "https://cards.scryfall.io/normal/front/5/0/50e1ec29-9de3-4f1b-b818-057e030d475b.jpg?1748706390"
+      ]
+    },
+    {
+      "id": "evt-2025-09-27-claudio-elmar-sophina",
+      "event": "2025-09-27 — Medieval",
+      "date": "2025-09-27",
+      "player": "Cláudio Bonfim",
+      "commanders": ["Elmar, Ulvenwald Informant", "Sophina, Spearsage Deserter"],
+      "colors": ["W", "R", "G"],
+      "platform": "archidekt",
+      "url": "https://archidekt.com/decks/17862220/cludio_gilmar_e_sofia",
+      "record": "2-1-0",
+      "notes": "",
+      "image_url": [
+        "https://cards.scryfall.io/normal/front/9/5/95d197b3-fc56-43a2-981f-b5b905222b5c.jpg?1761389161",
+        "https://cards.scryfall.io/normal/front/e/0/e0a64924-068e-483f-91a6-d450b67b3c75.jpg?1761389127"
+      ]
+    },
+    {
+      "id": "evt-2025-09-27-jose-terra",
+      "event": "2025-09-27 — Medieval",
+      "date": "2025-09-27",
+      "player": "José Coutinho",
+      "commanders": ["Terra, Herald of Hope"],
+      "colors": ["W", "R", "B"],
+      "platform": "archidekt",
+      "url": "https://archidekt.com/decks/17862589/jos_revival_trance_2x2",
+      "record": "2-1-0",
+      "notes": "",
+      "image_url": [
+        "https://cards.scryfall.io/normal/front/5/a/5aa1a2d7-6133-41a9-9662-9008d1309935.jpg?1752052929"
+      ]
+    }
+  ]
+}

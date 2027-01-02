@@ -25,20 +25,16 @@ const entrySchema = z.object({
 const MAX_ENTRIES = 2000;
 
 // Not capped here: rejecting a long list would drop a whole season. `parseRoster` stops at
-// MAX_ENTRIES, and the download is capped in bytes.
+// MAX_ENTRIES.
 const playersSchema = z.array(z.unknown());
-const yearlyFileSchema = z.object({ players: playersSchema });
-const seasonalFileSchema = z.object({ seasons: z.array(z.unknown()).max(200) });
+const fileSchema = z.object({ seasons: z.array(z.unknown()).max(200) });
 const seasonSchema = z.object({ startDate: z.iso.date(), players: playersSchema });
 
-/** The file's raw player entries; with seasons, the newest season's first. */
+/** The file's raw player entries, the newest season's first. */
 function rawPlayers(json: unknown): unknown[] {
-  const seasonal = seasonalFileSchema.safeParse(json);
-  if (!seasonal.success) {
-    const yearly = yearlyFileSchema.safeParse(json);
-    return yearly.success ? yearly.data.players : [];
-  }
-  return seasonal.data.seasons
+  const file = fileSchema.safeParse(json);
+  if (!file.success) return [];
+  return file.data.seasons
     .flatMap((raw) => {
       const season = seasonSchema.safeParse(raw);
       return season.success ? [season.data] : [];

@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /api/
+Disallow: /e/
+
+Sitemap: https://www.commander2x2.org/sitemap.xml
