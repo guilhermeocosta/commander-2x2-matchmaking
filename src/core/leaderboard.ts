@@ -1,14 +1,15 @@
 import { z } from "zod";
+// Strict: an unknown field fails the build and the event export instead of being dropped.
 import { HttpsUrl, IsoDate, uniqueBy } from "./site-schema.ts";
 
-export const PlayerStatsSchema = z.object({
+export const PlayerStatsSchema = z.strictObject({
   eventsAttended: z.number().int().min(0),
   wins: z.number().int().min(0),
   draws: z.number().int().min(0),
   losses: z.number().int().min(0),
 });
 
-export const PlayerSchema = z.object({
+export const PlayerSchema = z.strictObject({
   id: z.string(),
   name: z.string(),
   avatar: HttpsUrl.nullable(),
@@ -21,7 +22,7 @@ export const PlayerSchema = z.object({
 // A season (temporada) has its own ranking, which starts from zero. 2026 was one annual
 // season; from 2027 on, each semester is a season of its own with its own final.
 export const SeasonSchema = z
-  .object({
+  .strictObject({
     // Unique: "2026" for the annual season, "2027-1" for a semester.
     id: z.string().regex(/^\d{4}(-[12])?$/, "Expected YYYY or YYYY-1 / YYYY-2"),
     // Display name, e.g. "2027 · 1º semestre".
@@ -40,7 +41,7 @@ export const SeasonSchema = z
   });
 
 export const LeaderboardDataSchema = z
-  .object({
+  .strictObject({
     updatedAt: IsoDate,
     // The season shown on /hall-da-fama.
     currentSeason: z.string(),

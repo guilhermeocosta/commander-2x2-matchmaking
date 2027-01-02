@@ -29,7 +29,7 @@ export interface ExportData {
   json: string;
   /** `updatedAt` of the file fetched from the site, as YYYY-MM-DD. */
   sourceUpdatedAt: string;
-  season: TargetSeason | null;
+  season: TargetSeason;
   updatedCount: number;
   newPlayers: NewPlayer[];
   decklists: ExportDecklist[];
