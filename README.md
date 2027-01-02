@@ -1,6 +1,6 @@
 # Commander 2x2 · Matchmaking
 
-Aplicativo web para rodar os eventos de **Commander 2x2** em São Paulo: inscrição dos jogadores pelo celular, pareamento suíço das mesas 2x2 (com bye e mesa 1x1), cronômetro da rodada, envio de resultados e classificação. Vai ficar em [matchmaking.commander2x2.org](https://matchmaking.commander2x2.org). O site da comunidade é o [commander2x2.org](https://commander2x2.org).
+Aplicativo web para rodar os eventos de **Commander 2x2** em São Paulo: inscrição dos jogadores pelo celular, pareamento suíço das mesas 2x2 (com bye e mesa 1x1), cronômetro da rodada, envio de resultados e classificação. Vai ficar em [matchmaking.commander2x2.org](https://matchmaking.commander2x2.org). O site da comunidade, [commander2x2.org](https://commander2x2.org), está sendo trazido para cá.
 
 ## Goals
 
@@ -16,14 +16,17 @@ Later phases (MVP and beyond) will own the season ranking, add player accounts, 
 
 ## Docs
 
-| File                                         | What it covers                                                |
-| -------------------------------------------- | ------------------------------------------------------------- |
-| [AGENTS.md](AGENTS.md)                       | Conventions and how to work on a step (for agents and humans) |
-| [CONTEXT.md](CONTEXT.md)                     | Domain glossary                                               |
-| [docs/rules.md](docs/rules.md)               | Format rules the app enforces                                 |
-| [docs/architecture.md](docs/architecture.md) | Stack, data model, routes, infra                              |
-| [docs/plan/README.md](docs/plan/README.md)   | Step list, status table and state machine                     |
-| [SECURITY.md](SECURITY.md)                   | How to report a vulnerability; security checks in place       |
+| File                                           | What it covers                                                |
+| ---------------------------------------------- | ------------------------------------------------------------- |
+| [AGENTS.md](AGENTS.md)                         | Conventions and how to work on a step (for agents and humans) |
+| [CONTEXT.md](CONTEXT.md)                       | Domain glossary                                               |
+| [docs/rules.md](docs/rules.md)                 | Format rules the app enforces                                 |
+| [docs/architecture.md](docs/architecture.md)   | Stack, data model, routes, infra                              |
+| [docs/plan/README.md](docs/plan/README.md)     | Step list, status table and state machine                     |
+| [docs/data-updates.md](docs/data-updates.md)   | How to update the ranking, decks, banlist and events          |
+| [docs/domain-switch.md](docs/domain-switch.md) | What is left before this app replaces the Astro site          |
+| [docs/adr/](docs/adr/README.md)                | Why things are the way they are                               |
+| [SECURITY.md](SECURITY.md)                     | How to report a vulnerability; security checks in place       |
 
 ## Development
 
