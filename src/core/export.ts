@@ -57,7 +57,7 @@ export const seasonSchema = z
     name: z.string(),
     startDate: IsoDate,
     endDate: IsoDate,
-    goalPoints: z.number().int().positive().optional(),
+    goalEvents: z.number().int().positive().optional(),
     potPerEntry: z.number().int().positive().optional(),
     players: playersSchema,
   })
